@@ -126,6 +126,10 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .toc[open] summary::after { transform: translateY(-25%) rotate(45deg); }
 .here { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font: 400 1rem/1.4 var(--body); letter-spacing: 0; text-transform: none; font-style: normal; }
 .toc ol { position: absolute; inset: auto 0 100%; max-height: 62vh; max-height: 62dvh; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px; background: color-mix(in srgb, var(--bg) 74%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 -1px 0 var(--line); }
+/* The page behind an open list goes soft. This layer is part of the button, so a tap on the soft page closes the list. The bar at the top stays sharp above it. */
+.toc[open] summary::before { content: ""; position: fixed; z-index: -2; inset: 0; background: color-mix(in srgb, var(--bg) 25%, transparent); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); cursor: default; animation: soften .25s ease-out; }
+@keyframes soften { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toc[open] summary::before { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { .toc::after, .toc ol { background: var(--bg); } }
 .toc a { min-height: 48px; padding: .75rem 0; }
 .toc li:first-child a { border-top: 0; }
