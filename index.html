@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anmol Goyal, portfolio</title>
+<meta name="description" content="The portfolio of Anmol Goyal, Fashion Communication at NIFT Jodhpur: 27 projects in branding, store design, 3D, film, research and visual communication.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="park.css">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root { color-scheme: light; --ink: #40307a; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #cdeefb; color: var(--ink); font: 16px/1.5 "Nunito", system-ui, sans-serif; }
+h1 { font: 400 32px/1.05 "Bagel Fat One", system-ui, sans-serif; margin: 0; }
+
+.map { display: block; width: 100%; overflow: visible; }
+/* ---- */
+.label { font: 400 1em "Bagel Fat One", system-ui, sans-serif; fill: #fff; stroke: var(--ink); stroke-width: .28em; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; }
+.float { animation: float 6s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+
+/* The phone screen: everything scrolls inside it, the zoom buttons stay put */
+.phone { position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: linear-gradient(#7fb7ea, #b5dcf8 60%, #d9ecfb); }
+.screen { height: 100%; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+/* --u is the size the clouds over the clown's feet are drawn in: 1% of the width on a phone, less on a wide screen, where the row of clouds repeats */
+.screen { container-type: inline-size; --u: calc(1cqw / var(--repeat, 1)); }
+
+/* Opening: a tall strip of scroll with one screen held still inside it */
+.opening { position: relative; height: 520%; }
+.stage { position: sticky; z-index: 1; top: 0; height: calc(100% / 5.2); container-type: size; --clown: min(68cqh, 128cqw); }
+.scene, .cover { position: absolute; inset: 0; isolation: isolate; overflow: hidden; }
+.scene .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.scene picture { display: contents; }
+.scene h1, .scene h2 { position: absolute; margin: 0; }
+.scene h1 img, .scene h2 img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.phrase h1 { inset: 21% 7cqw 32%; }
+/* the welcome sits just behind the top of the clown, whatever the screen shape */
+.welcome h2 { left: 6cqw; right: 6cqw; bottom: calc(6cqh + var(--clown) * .885); height: 29.5cqw; }
+.welcome .ground { position: absolute; left: -12%; bottom: -34%; width: 124%; }
+.clown { position: absolute; inset: 26% 3cqw 6%; }
+.clown img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+/* the bow frames have extra room around the clown for the hat, so the canvas is larger than the still picture and lines up with it */
+.clown canvas { position: absolute; left: 50%; bottom: calc(var(--clown) * -.0385); width: calc(var(--clown) * .8365); height: calc(var(--clown) * 1.1154); transform: translateX(-50%); }
+.clown.moving img { visibility: hidden; }
+/* clouds over his feet, which hang below this screen and cover the join with the map */
+.bank { position: absolute; inset: 0 0 calc(var(--u) * -44); overflow: hidden; pointer-events: none; --feet: calc(6cqh + var(--clown) * .05); -webkit-mask-image: linear-gradient(to top, transparent calc(var(--u) * 3), #000 calc(var(--u) * 30)); mask-image: linear-gradient(to top, transparent calc(var(--u) * 3), #000 calc(var(--u) * 30)); }
+.bank img { position: absolute; max-width: none; }
+.map { margin-top: calc(var(--u) * 24); scroll-margin-top: 68px; }
+.bar { position: absolute; inset: 8px 8px auto; margin: 0; transition: transform .35s cubic-bezier(.2, .9, .3, 1), visibility 0s; }
+/* the bar stays away until the clown has left the screen */
+.bar.away { visibility: hidden; transform: translateY(-84px); transition: transform .25s ease-in, visibility 0s .25s; }
+
+/* A category's card, opened from its ride on the map */
+.veil { position: absolute; z-index: 8; inset: 0; display: flex; justify-content: center; align-items: center; padding: 14px 26px; background: #2d215c6b; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); container-type: size; animation: veil .25s; }
+.veil[hidden] { display: none; }
+.card { --ride: min(40cqw, 20cqh, 190px); --fit: calc((100cqh - var(--ride) * .5 - 338px) * .8); --poster: calc(min(60cqw, var(--fit), 300px) - var(--trim, 0px)); position: relative; display: flex; flex-direction: column; width: 100%; max-width: 460px; max-height: 100%; margin-top: calc(var(--ride) * .45); border: 1.5px solid #fff; border-radius: 34px; background: linear-gradient(#ffffffd9, #ffffffb3), var(--land); box-shadow: inset 0 2px 3px #fff, inset 0 -8px 18px #ffffff80, 0 24px 60px #1f154799; text-align: center; animation: card .45s cubic-bezier(.2, 1.25, .4, 1); }
+@keyframes veil { from { opacity: 0; } }
+@keyframes card { from { opacity: 0; transform: scale(.55); } }
+.card > .ride { flex: none; width: var(--ride); margin: calc(var(--ride) * -.5) auto 0; filter: drop-shadow(0 10px 12px #40307a40); }
+.card > .ride img { width: 100%; height: calc(var(--ride) * .95); object-fit: contain; object-position: 50% 100%; }
+.card h2 { display: grid; place-content: center; min-height: var(--name-height); margin: .5rem 34px 0; font-size: 1.65rem; }
+.face > p { margin: .25rem 1rem 0; color: var(--soft); }
+/* to the category before and after, on the two edges of the card */
+.step { position: absolute; z-index: 2; top: calc(var(--ride) * .45 + 14px); left: -23px; width: 46px; height: 46px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: linear-gradient(#dc4f96, #b52873); box-shadow: 0 6px 14px #1f154766; color: #fff; cursor: pointer; }
+.step.next { left: auto; right: -23px; }
+.step:hover { background: linear-gradient(#c93f84, #9c1f62); }
+/* The arrows change the category inside the card. The card stays still while the names and posters glide past
+   behind its edges, the rides swap on top and the colour fades over. */
+@property --land { syntax: "<color>"; inherits: true; initial-value: #fff; }
+.card { transition: --land .55s ease; }
+.track { flex: none; clip-path: inset(-10px 0); }
+.strip { position: relative; }
+.strip.glide { transition: transform .6s cubic-bezier(.3, .7, .1, 1); will-change: transform; }
+.face { display: flex; flex-direction: column; }
+.face.old { position: absolute; inset: 0; }
+.card > .ride { position: relative; }
+.card > .ride .old { position: absolute; inset: 0; }
+/* the park behind the open card rests, which leaves more room for the movement */
+.screen[inert] .float { animation-play-state: paused; }
+.shut-card { position: absolute; z-index: 1; top: 10px; right: 10px; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #ffffffd9; color: var(--ink); cursor: pointer; }
+.shut-card:hover, .turn button:hover { background: #fff; }
+.shut-card svg, .turn svg, .step svg { display: block; width: 22px; height: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* posters to swipe through */
+.posters { display: flex; flex: none; min-height: var(--posters-height); gap: 14px; margin-top: 1rem; padding: 2px 18px 6px; scroll-padding: 0 18px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; text-align: left; }
+.posters::-webkit-scrollbar { display: none; }
+.posters li { flex: 0 0 var(--poster); scroll-snap-align: start; }
+/* one project stands in the middle */
+.posters:has(> :only-child) { justify-content: center; }
+.posters a { display: block; height: 100%; text-decoration: none; color: var(--soft); line-height: 1.3; }
+.posters img { border-radius: 20px; box-shadow: 0 6px 14px #40307a40; margin-bottom: .6rem; }
+.posters strong { display: block; color: var(--ink); font-size: 1.1rem; line-height: 1.2; font-weight: 800; margin-bottom: .15rem; }
+.card > .button { flex: none; margin: .7rem 18px 18px; }
+.turn { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .turn { display: block; }
+  .posters { margin-top: calc(1rem - 14px); padding-top: 16px; }   /* room for a poster to pop up */
+  .turn button { position: absolute; z-index: 1; bottom: calc(150px + var(--poster) * .5); left: 10px; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #ffffffe6; box-shadow: 0 4px 12px #40307a4d; color: var(--ink); cursor: pointer; }
+  .turn button:last-child { left: auto; right: 10px; }
+  .turn button:disabled { visibility: hidden; }
+}
+/* short phones: smaller name and at most two lines under each project */
+@container (max-height: 640px) {
+  .card { --ride: 17cqh; --fit: calc((100cqh - 366px) * .8); }
+  .card h2 { font-size: min(1.3rem, 5.1vw); }
+  .posters a span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+  .card > .button { margin-block: .4rem 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar, .bar.away { transition: none; } .veil, .card { animation: none; transition: none; } }
+.hint { position: absolute; left: 50%; bottom: 3%; width: 44px; height: 44px; margin-left: -22px; padding: 10px; border-radius: 50%; background: #fff; color: var(--ink); animation: hint 1.4s ease-in-out infinite alternate; }
+@keyframes hint { to { transform: translateY(-7px); } }
+.cover { pointer-events: none; }
+.cover::before { content: ""; position: absolute; inset: 0; background: #eee4f2; opacity: var(--fill, 0); }
+.puff { position: absolute; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } .cover .puff { display: none; } }
+/* Below the map the sky goes on, with fluffy clouds floating behind glass panels */
+/* in front of the furry hills at the foot of the map */
+.after { z-index: 1; margin-top: -26px; isolation: isolate; }
+.island { cursor: pointer; }
+.island:focus-visible { outline: none; }
+.island:focus-visible image:last-child { outline: 3px solid #d6246e; border-radius: 20px; }
+/* A ride pops up with a white outline when the cursor reaches it. It grows from the front of its cloud, so it never moves away from the cursor. */
+.pop { transform-origin: 0 26px; transition: transform .22s ease-out; }
+.edge { opacity: 0; pointer-events: none; transition: opacity .16s; }
+@media (hover: hover) and (pointer: fine) {
+  .island:hover .pop { transform: scale(1.13); transition: transform .42s cubic-bezier(.3, 1.9, .5, 1); }
+  .island:hover .edge { opacity: 1; }
+  .map { position: relative; z-index: 1; }   /* in front of the last mist from the opening, which would veil a ride that pops up */
+}
+.island:focus-visible .edge { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pop, .island:hover .pop { transform: none; transition: none; } }
+
+.zoom[hidden] { display: none; }
+/* high enough to clear the "Powered by Netlify" badge on the live site */
+.zoom { position: absolute; z-index: 2; right: 12px; bottom: 72px; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 44px; height: 44px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+.zoom button svg { display: block; width: 24px; height: 24px; margin: auto; }
+.zoom button[aria-disabled=true] { background: #d5e3f3; color: #8b8fb5; border-color: #8b8fb5; cursor: default; }
+.zoom button:focus-visible, .screen:focus-visible { outline: 3px solid #ff5d8f; outline-offset: 2px; }
+/* Tablets and computers */
+@media (min-width: 700px), (min-width: 540px) and (min-aspect-ratio: 1/1) {
+  .screen { scrollbar-width: thin; scrollbar-color: #8e7fc4 transparent; }
+  .screen:focus-visible { outline: none; }
+  .bar { inset-inline: max(16px, (100% - 1180px) / 2); }
+  .zoom { right: 24px; }
+  .hint { bottom: 5%; width: 52px; height: 52px; margin-left: -26px; padding: 12px; }
+  .veil { padding: 24px 64px; }
+  .card { --ride: min(22cqh, 190px); --fit: calc((100cqh - var(--ride) * .5 - 338px) * .8); --poster: calc(min(var(--fit), 250px) - var(--trim, 0px)); max-width: 880px; }
+  .card h2 { margin-inline: 80px; font-size: 2.1rem; }
+  .posters { gap: 20px; justify-content: safe center; padding-inline: 28px; scroll-padding: 0 28px; }
+  .card > .button { align-self: center; min-width: 280px; margin-bottom: 24px; }
+  .step { width: 56px; height: 56px; left: -28px; }
+  .step.next { right: -28px; }
+  .turn button { left: 36px; }
+  .turn button:last-child { right: 36px; }
+}
+@media (min-width: 540px) and (min-aspect-ratio: 1/1) {
+  .opening { height: 420%; }
+  .stage { height: calc(100% / 4.2); --clown: 62cqh; }
+  .phrase h1 { inset: 15% 9cqw 37%; }
+  .welcome h2 { bottom: calc(6cqh + var(--clown) * .87); height: min(29.5cqw, 32cqh); }
+  .welcome .ground { display: none; }
+}
+@media (min-width: 540px) and (min-aspect-ratio: 1/1) and (max-height: 640px) {
+  .card { --ride: 17cqh; --fit: calc((100cqh - 330px) * .8); overflow: hidden auto; }
+  .card h2 { font-size: 1.5rem; }
+}
+/* a phone on its side */
+@media (orientation: landscape) and (max-height: 500px) {
+  .veil { padding: 10px clamp(20px, 7vw, 64px); }
+  .card { max-width: 880px; margin-top: 0; }
+  .card > .ride { display: none; }
+  .card h2 { flex: none; min-height: 42px; margin: 14px 124px 0; font-size: min(1.5rem, 3.4vw); }
+  .face > p { display: none; }
+  .posters { min-height: 0; margin-top: .6rem; }
+  .posters li { flex-basis: clamp(48px, (100cqh - 184px) * .8, 160px); }
+  .posters img { border-radius: 12px; margin-bottom: .3rem; }
+  .posters a span { font-size: 0; }
+  .posters strong { display: -webkit-box; overflow: hidden; margin: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .95rem; }
+  .posters strong { font-size: .9rem; overflow-wrap: anywhere; }
+  .card > .button { align-self: center; min-width: 240px; margin-block: .3rem 12px; }
+  .step, .step.next { top: 10px; left: 10px; width: 46px; height: 46px; }
+  .step.next { left: 62px; }
+}
+@media (min-width: 1700px) { .bar { inset-inline: calc((100% - 1400px) / 2); } }
+</style>
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Anmol Goyal, portfolio">
+<meta property="og:description" content="The portfolio of Anmol Goyal, Fashion Communication at NIFT Jodhpur: 27 projects in branding, store design, 3D, film, research and visual communication.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://goyalanmol0310-lgtm.github.io/anmolgoyal.github.io/">
+<meta property="og:url" content="https://goyalanmol0310-lgtm.github.io/anmolgoyal.github.io/">
+<meta property="og:image" content="https://goyalanmol0310-lgtm.github.io/anmolgoyal.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="phone">
+<nav class="bar away" aria-label="Main">
+<a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Map</a>
+<div class="quick"><a href="#top">Top projects</a><a href="#list">All projects</a><a href="about.html">About me</a><a href="#contact">Contact</a></div>
+<details><summary aria-label="All projects"><svg class="lines" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></summary>
+<div class="menu-list"><a href="about.html">About me</a><div class="menu-groups"><div><p><a href="visual-communication.html">Visual communication</a></p><ul><li><a href="ghas-mandi.html">Ghas Mandi</a></li><li><a href="husna-bangles.html">Husna Bangles</a></li><li><a href="endangered-worlds.html">Endangered Worlds</a></li><li><a href="anmol-times.html">Anmol Times</a></li><li><a href="shadow-slave-cover.html">Shadow Slave Cover</a></li><li><a href="bluey.html">Bluey and the Kheer Thief</a></li><li><a href="wizards-guide.html">A Wizard&#x27;s Guide</a></li><li><a href="ghoost-cards.html">Ghoost Cards</a></li></ul></div><div><p><a href="photography-film-media.html">Photography, film and media</a></p><ul><li><a href="jaisalmer.html">Jaisalmer</a></li><li><a href="roshni-chandani.html">Roshni &amp; Chandani</a></li><li><a href="koftgari-film.html">Koftgari Documentary</a></li><li><a href="care-label.html">Care Label</a></li></ul></div><div><p><a href="branding.html">Branding</a></p><ul><li><a href="meenur.html">MEENUR</a></li><li><a href="castan-epoxy.html">Castan Epoxy</a></li></ul></div><div><p><a href="store-design.html">Store design and visual merchandising</a></p><ul><li><a href="anita-dongre-window.html">Anita Dongre Window</a></li><li><a href="zeleny.html">ZELENY</a></li><li><a href="ethos.html">ETHOS</a></li><li><a href="souled-store.html">The Souled Store</a></li></ul></div><div><p><a href="research.html">Research</a></p><ul><li><a href="koftgari-book.html">Koftgari Research Book</a></li><li><a href="trend-research.html">Trend Research</a></li><li><a href="signed-by-hand.html">Signed by Hand</a></li></ul></div><div><p><a href="ui-ux.html">UI/UX</a></p><ul><li><a href="saraksh.html">SARAKSH</a></li></ul></div><div><p><a href="product.html">Product</a></p><ul><li><a href="meow-dash.html">Meow Dash</a></li><li><a href="breon.html">BREON</a></li><li><a href="patterno-shoz.html">Patterno-Shoz</a></li></ul></div><div><p><a href="3d.html">3D</a></p><ul><li><a href="veil-of-invasion.html">Veil of Invasion</a></li><li><a href="vibhram.html">Vibhram</a></li></ul></div></div></div></details>
+</nav>
+    <div class="screen" tabindex="0" aria-label="Home page">
+      <section class="opening">
+        <div class="stage">
+          <div class="scene phrase">
+            <picture><source media="(min-width: 540px) and (min-aspect-ratio: 1/1)" srcset="art/sky-wide.webp" width="2560" height="1500"><img class="sky" src="art/sky.webp" width="1512" height="2688" alt=""></picture>
+            <h1><picture><source media="(min-width: 540px) and (min-aspect-ratio: 1/1)" srcset="art/phrase-wide.webp" width="2000" height="714"><img src="art/phrase.webp" width="1230" height="1228" alt="Imagine how many stories have never been told"></picture></h1>
+            <svg class="hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8 8l8-8"/></svg>
+          </div>
+          <div class="scene welcome">
+            <picture><source media="(min-width: 540px) and (min-aspect-ratio: 1/1)" srcset="art/sky-wide.webp" width="2560" height="1500"><img class="sky" src="art/sky.webp" width="1512" height="2688" alt=""></picture>
+            <img class="ground" src="art/cloud.webp" width="1050" height="1258" alt="">
+            <h2><img src="art/welcome.webp" width="1612" height="540" alt="Welcome to my world"></h2>
+            <div class="clown">
+              <img src="art/clown-stand.webp" width="1216" height="1664" alt="A clown in a blue polka dot suit takes off his hat and bows">
+              <canvas width="1120" height="1504" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="bank" aria-hidden="true"></div>
+          <div class="cover" aria-hidden="true"></div>
+        </div>
+      </section>
+      <div class="after">
+        <div class="fluff" aria-hidden="true"></div>
+<section class="about" id="about">
+<h2>About me</h2>
+<p>I'm Anmol Goyal, a Fashion Communication student at NIFT Jodhpur. I connect brands with people through stories.</p>
+<a class="button" href="about.html">More about me</a>
+</section>
+<section class="top-projects" id="top">
+<h2>Top projects</h2>
+<ul class="stack"><li style="--n: 0; --land: #ffdc7a"><a href="souled-store.html"><img class="cover-art" src="art/covers/souled-store.webp" width="1080" height="1350" alt="" loading="lazy">
+<h3>The Souled Store Flagship</h3><p>Store design, 3D model and walkthrough</p></a></li><li style="--n: 1; --land: #c4bce6"><a href="vibhram.html"><img class="cover-art" src="art/covers/vibhram.webp" width="1080" height="1350" alt="" loading="lazy">
+<h3>Vibhram</h3><p>Digital fashion collection and films</p></a></li><li style="--n: 2; --land: #ffb3cf"><a href="castan-epoxy.html"><img class="cover-art" src="art/covers/castan-epoxy.webp" width="1080" height="1350" alt="" loading="lazy">
+<h3>Castan Epoxy</h3><p>Rebrand proposal</p></a></li><li style="--n: 3; --land: #aee89e"><a href="roshni-chandani.html"><img class="cover-art" src="art/covers/roshni-chandani.webp" width="1080" height="1350" alt="" loading="lazy">
+<h3>Roshni &amp; Chandani</h3><p>Jewellery campaign photography</p></a></li><li style="--n: 4; --land: #aee89e"><a href="koftgari-film.html"><img class="cover-art" src="art/covers/koftgari-film.webp" width="1080" height="1350" alt="" loading="lazy">
+<h3>Koftgari: The Documentary</h3><p>Craft documentary</p></a></li><li style="--n: 5; --land: #ffd2a6"><a href="meow-dash.html"><img class="cover-art" src="art/covers/meow-dash.webp" width="1080" height="1350" alt="" loading="lazy">
+<h3>Meow Dash</h3><p>Board game design</p></a></li></ul>
+</section>
+<h2 class="all" id="list">All projects</h2>
+<section class="category" style="--land: #bdea9c">
+<h2><a href="visual-communication.html"><span class="ride" data-ride="coaster"></span><span>Visual communication</span></a></h2>
+<ul class="projects"><li><a href="ghas-mandi.html"><img class="cover-art" src="art/covers/ghas-mandi.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>The Ghas Mandi Campaign</strong>Awareness campaign, slogan t-shirts</span></a></li><li><a href="husna-bangles.html"><img class="cover-art" src="art/covers/husna-bangles.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Husna Bangles</strong>Brand and catalogue design</span></a></li><li><a href="endangered-worlds.html"><img class="cover-art" src="art/covers/endangered-worlds.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Endangered Worlds</strong>Display typeface</span></a></li><li><a href="anmol-times.html"><img class="cover-art" src="art/covers/anmol-times.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Anmol Times and Kafe Review</strong>Newspaper and magazine</span></a></li><li><a href="shadow-slave-cover.html"><img class="cover-art" src="art/covers/shadow-slave-cover.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>A Cover for Shadow Slave</strong>Book cover design</span></a></li><li><a href="bluey.html"><img class="cover-art" src="art/covers/bluey.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Bluey and the Kheer Thief</strong>Illustrated calendar, publication design</span></a></li><li><a href="wizards-guide.html"><img class="cover-art" src="art/covers/wizards-guide.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>A Wizard&#x27;s Guide</strong>Recipe book, publication design</span></a></li><li><a href="ghoost-cards.html"><img class="cover-art" src="art/covers/ghoost-cards.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Ghoost Cards</strong>Trading card game</span></a></li></ul>
+</section>
+<section class="category" style="--land: #aee89e">
+<h2><a href="photography-film-media.html"><span class="ride" data-ride="ferris"></span><span>Photography, film and media</span></a></h2>
+<ul class="projects"><li><a href="jaisalmer.html"><img class="cover-art" src="art/covers/jaisalmer.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Jaisalmer</strong>Travel, street and landscape photography</span></a></li><li><a href="roshni-chandani.html"><img class="cover-art" src="art/covers/roshni-chandani.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Roshni &amp; Chandani</strong>Jewellery campaign photography</span></a></li><li><a href="koftgari-film.html"><img class="cover-art" src="art/covers/koftgari-film.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Koftgari: The Documentary</strong>Craft documentary</span></a></li><li><a href="care-label.html"><img class="cover-art" src="art/covers/care-label.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Care Label</strong>Short-form reels and a podcast</span></a></li></ul>
+</section>
+<section class="category" style="--land: #ffb3cf">
+<h2><a href="branding.html"><span class="ride" data-ride="carousel"></span><span>Branding</span></a></h2>
+<ul class="projects"><li><a href="meenur.html"><img class="cover-art" src="art/covers/meenur.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>MEENUR</strong>Craft research and brand identity</span></a></li><li><a href="castan-epoxy.html"><img class="cover-art" src="art/covers/castan-epoxy.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Castan Epoxy</strong>Rebrand proposal</span></a></li></ul>
+</section>
+<section class="category" style="--land: #ffdc7a">
+<h2><a href="store-design.html"><span class="ride" data-ride="stalls"></span><span>Store design and visual merchandising</span></a></h2>
+<ul class="projects"><li><a href="anita-dongre-window.html"><img class="cover-art" src="art/covers/anita-dongre-window.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>A Window for Anita Dongre</strong>Visual merchandising, built at full size</span></a></li><li><a href="zeleny.html"><img class="cover-art" src="art/covers/zeleny.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>ZELENY</strong>Brand identity and flagship store design</span></a></li><li><a href="ethos.html"><img class="cover-art" src="art/covers/ethos.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>ETHOS</strong>Retail space design and scale model</span></a></li><li><a href="souled-store.html"><img class="cover-art" src="art/covers/souled-store.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>The Souled Store Flagship</strong>Store design, 3D model and walkthrough</span></a></li></ul>
+</section>
+<section class="category" style="--land: #d6c6ff">
+<h2><a href="research.html"><span class="ride" data-ride="maze"></span><span>Research</span></a></h2>
+<ul class="projects"><li><a href="koftgari-book.html"><img class="cover-art" src="art/covers/koftgari-book.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Koftgari: The Research Book</strong>Craft research and publication</span></a></li><li><a href="trend-research.html"><img class="cover-art" src="art/covers/trend-research.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Our Street, WGSN&#x27;s Forecast</strong>Trend research and forecasting</span></a></li><li><a href="signed-by-hand.html"><img class="cover-art" src="art/covers/signed-by-hand.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Signed by Hand</strong>Trend forecasting and print design</span></a></li></ul>
+</section>
+<section class="category" style="--land: #a9ede8">
+<h2><a href="ui-ux.html"><span class="ride" data-ride="bumper"></span><span>UI/UX</span></a></h2>
+<ul class="projects"><li><a href="saraksh.html"><img class="cover-art" src="art/covers/saraksh.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>SARAKSH</strong>Mobile app, UI/UX case study</span></a></li></ul>
+</section>
+<section class="category" style="--land: #ffd2a6">
+<h2><a href="product.html"><span class="ride" data-ride="games"></span><span>Product</span></a></h2>
+<ul class="projects"><li><a href="meow-dash.html"><img class="cover-art" src="art/covers/meow-dash.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Meow Dash</strong>Board game design</span></a></li><li><a href="breon.html"><img class="cover-art" src="art/covers/breon.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>BREON</strong>Material development, product and brand</span></a></li><li><a href="patterno-shoz.html"><img class="cover-art" src="art/covers/patterno-shoz.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Patterno-Shoz</strong>Footwear concept</span></a></li></ul>
+</section>
+<section class="category" style="--land: #c4bce6">
+<h2><a href="3d.html"><span class="ride" data-ride="haunted"></span><span>3D</span></a></h2>
+<ul class="projects"><li><a href="veil-of-invasion.html"><img class="cover-art" src="art/covers/veil-of-invasion.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Veil of Invasion</strong>3D concept film</span></a></li><li><a href="vibhram.html"><img class="cover-art" src="art/covers/vibhram.webp" width="1080" height="1350" alt="" loading="lazy"><span><strong>Vibhram</strong>Digital fashion collection and films</span></a></li></ul>
+</section>
+<section class="contact" id="contact">
+<form id="message-form" novalidate>
+<label for="message">Got something to say?</label>
+<textarea id="message" rows="5" placeholder="Write your message."></textarea>
+<button class="button" type="submit">Send me a message</button>
+<p id="message-note" role="status"></p>
+</form>
+<dl class="links">
+<div><dt>Email</dt><dd><a href="mailto:anmol.goyal.creatives@gmail.com">anmol.goyal.creatives<wbr>@gmail.com</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/anmol-goyal-9185b4277/" target="_blank" rel="noopener">Anmol Goyal</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/anmol_goyal_0310/" target="_blank" rel="noopener">@anmol_goyal_0310</a></dd></div>
+<div><dt>Behance</dt><dd><a href="https://www.behance.net/anmolgoyal2" target="_blank" rel="noopener">anmolgoyal2</a></dd></div>
+</dl>
+</section>
+
+      </div>
+    </div>
+    <div class="zoom">
+      <button type="button" id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    </div>
+    <div class="veil" hidden>
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="card-name" tabindex="-1">
+        <button class="shut-card" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <div class="ride"></div>
+        <div class="track"><div class="strip"><div class="face">
+          <h2 id="card-name"></h2>
+          <p></p>
+          <ul class="posters"></ul>
+        </div></div></div>
+        <div class="turn"><button type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <a class="button">Open</a>
+        <button class="step" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="step next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="park.js"></script>
+<script src="nav.js"></script>
+<script>
+{
+// Where each island sits when zoomed out and zoomed in: x, y of its surface, and scale.
+// The heights come from the pictures and headlines, so the gaps stay even when the rides change places.
+const above = (i, s) => (200 * areas[i][4] / areas[i][3] - 26) * s;   // from the surface up to the top of the ride
+const below = (i, s, label) => Math.max(26 * s, 10 * s + label * (1.02 * areas[i][1].length - .67));   // down to the end of the cloud or headline
+const most = (row, size) => Math.max(...row.map(size));
+const wide = matchMedia("(min-width: 540px) and (min-aspect-ratio: 1/1)"), big = matchMedia("(min-width: 700px), (min-width: 540px) and (min-aspect-ratio: 1/1)");
+
+function tallViews() {
+  const OUT = { label: 19, scale: .82, top: 62, bottom: 830 }, IN = { label: 24, scale: 1.42, top: 88, gap: 46 };
+  const views = { out: { width: 390, height: 925, label: OUT.label, at: [] }, in: { width: 390, label: IN.label, at: [] } };
+  // zoomed in: one ride below the other, with the same gap after each
+  let edge = IN.top;
+  areas.forEach((_, i) => {
+    const y = edge + above(i, IN.scale);
+    views.in.at.push([i % 2 ? 236 : 154, y, IN.scale]);
+    edge = y + below(i, IN.scale, IN.label) + IN.gap;
+  });
+  views.in.height = edge + 112;
+  // zoomed out: two columns, each spread evenly from top to bottom
+  for (const side of [0, 1]) {
+    const column = areas.map((_, i) => i).filter(i => i % 2 === side);
+    const used = column.reduce((sum, i) => sum + above(i, OUT.scale) + below(i, OUT.scale, OUT.label), 0);
+    const gap = (OUT.bottom - OUT.top - used) / (column.length - 1);
+    let y = OUT.top;
+    for (const i of column) {
+      y += above(i, OUT.scale);
+      views.out.at[i] = [side ? 288 : 102, y, OUT.scale];
+      y += below(i, OUT.scale, OUT.label) + gap;
+    }
+  }
+  return views;
+}
+
+// A screen that is wider than tall
+function wideViews(w, h) {
+  // zoomed out: the whole park on one screen, on a path that goes up and down from left to right
+  const out = { height: 760, width: 760 * w / h, label: 25, at: [] };
+  const step = (Math.min(out.width, 1560) - 290) / (areas.length - 1), s = Math.min(1.24, step * 2 * .84 / 200);
+  const rows = [0, 1].map(r => areas.map((_, i) => i).filter(i => i % 2 === r));
+  const tops = rows.map(row => most(row, i => above(i, s))), ends = rows.map(row => most(row, i => below(i, s, out.label)));
+  const gap = (out.height - 104 - tops[0] - ends[0] - tops[1] - ends[1]) / 2;
+  const line = [24 + gap * .5 + tops[0], 24 + gap * 1.5 + tops[0] + ends[0] + tops[1]];
+  areas.forEach((_, i) => out.at.push([out.width / 2 + (i - (areas.length - 1) / 2) * step, line[i % 2], s]));
+  // zoomed in: three, two and three beside each other, on a path that winds down
+  const near = { width: Math.max(1250, w * .8), label: 33, at: [] }, scale = 1.72;
+  let edge = 80;
+  for (const [row, xs] of [[[0, 1, 2], [-1, 0, 1]], [[3, 4], [.5, -.5]], [[5, 6, 7], [-1, 0, 1]]]) {
+    const y = edge + most(row, i => above(i, scale));
+    row.forEach((i, k) => { near.at[i] = [near.width / 2 + xs[k] * 400, y, scale]; });
+    edge = y + most(row, i => below(i, scale, near.label)) + 60;
+  }
+  near.height = edge + 90;
+  return { out, in: near };
+}
+
+// Draw everything once, then place() moves it
+const screen = document.querySelector(".screen");
+const cloudPicture = (w, more = "") => `<image href="art/cloud.webp" x="${-w / 2}" y="${-w * .6}" width="${w}" height="${w * 1.2}" ${more}/>`;
+screen.querySelector(".opening").insertAdjacentHTML("afterend", `<svg class="map" id="map" role="group" aria-label="Park map. Each ride opens a category.">
+  ${times(6, () => `<g class="drift">${cloudPicture(150, 'opacity=".4"')}</g>`)}
+  ${times(7, () => `<g class="bridge"><path fill="none" stroke="#e9a3c6" stroke-width="17" stroke-linecap="round"/><path fill="none" stroke="#ffd9e8" stroke-width="12" stroke-linecap="round"/></g>`)}
+  <g class="ground"></g>
+  ${areas.map(island).join("")}<g aria-hidden="true" pointer-events="none">${areas.map(headline).join("")}</g></svg>`);
+const opening = screen.querySelector(".opening"), map = screen.querySelector(".map"), all = q => [...map.querySelectorAll(q)];
+const islands = all(".island"), art = all(".art"), names = all(".name"), bridges = all(".bridge"), drift = all(".drift"), ground = map.querySelector(".ground");
+
+const BAR = 68;   // room for the bar at the top of the screen
+const mix = (a, b, t) => a + (b - a) * t;
+// 0 is zoomed out, 1 is zoomed in. The map opens zoomed in.
+let zoom = 1, frame = 0, views;
+
+// Fits the park to the screen. Runs again when the screen changes size.
+function plan() {
+  views = wide.matches ? wideViews(screen.clientWidth, screen.clientHeight - BAR) : tallViews();
+  const hills = Math.ceil(Math.max(views.out.width, views.in.width) / 440);
+  ground.innerHTML = times(hills, i => `<image href="art/hills.webp" x="${-60 + i * 440}" y="-96" width="510" height="174"/>`);
+}
+
+function place(t) {
+  zoom = t;
+  const { out, in: near } = views;
+  const at = out.at.map((a, i) => a.map((v, k) => mix(v, near.at[i][k], t)));
+  const height = mix(out.height, near.height, t), width = mix(out.width, near.width, t);
+  // zoomed out, the whole park is fitted to the height of the screen
+  map.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  map.style.height = mix(screen.clientHeight - BAR, screen.clientWidth / near.width * near.height, t) + "px";
+  map.style.fontSize = mix(out.label, near.label, t) + "px";
+  at.forEach(([x, y, s], i) => {
+    islands[i].setAttribute("transform", `translate(${x} ${y})`);
+    art[i].setAttribute("transform", `scale(${s})`);
+    names[i].setAttribute("transform", `translate(${x} ${y + 10 * s})`);
+  });
+  bridges.forEach((g, i) => {
+    const a = at[i], b = at[i + 1], y = v => v[1] - 12 * v[2];
+    for (const p of g.children) p.setAttribute("d", `M${a[0]} ${y(a)}Q${(a[0] + b[0]) / 2} ${(y(a) + y(b)) / 2 + 26} ${b[0]} ${y(b)}`);
+  });
+  drift.forEach((c, i) => c.setAttribute("transform", wide.matches ? `translate(${[.03, .98, .37, .7, .02, .99][i] * width} ${[.2, .1, .03, .5, .75, .7][i] * height}) scale(1.7)` : `translate(${i % 2 ? 20 : 376} ${40 + i * height / 6})`));
+  ground.setAttribute("transform", `translate(0 ${height})`);
+  return at;
+}
+
+const buttons = { in: document.getElementById("in"), out: document.getElementById("out") };
+function mark(to) {
+  buttons.in.setAttribute("aria-disabled", to === 1);
+  buttons.out.setAttribute("aria-disabled", to === 0);
+}
+// Where the map starts, in scroll distance
+const mapTop = () => map.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop;
+function zoomTo(to) {
+  if (to === zoom) return;
+  cancelAnimationFrame(frame);
+  mark(to);
+  // keep the island nearest the middle of the screen in view while zooming
+  const middle = screen.getBoundingClientRect().top + screen.clientHeight / 2;
+  const centre = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; };
+  const held = islands.reduce((a, b) => Math.abs(centre(b) - middle) < Math.abs(centre(a) - middle) ? b : a);
+  const from = zoom, start = performance.now(), time = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+  const step = now => {
+    const k = time ? Math.min(1, Math.max(0, (now - start) / time)) : 1, ease = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+    place(k === 1 ? to : mix(from, to, ease));
+    const follow = screen.scrollTop + centre(held) - middle;
+    screen.scrollTop = to ? Math.max(follow, mapTop() - BAR) : mix(follow, mapTop() - BAR, ease);
+    if (k < 1) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+}
+buttons.in.addEventListener("click", () => zoomTo(1));
+buttons.out.addEventListener("click", () => zoomTo(0));
+addEventListener("resize", () => { dress(); plan(); place(zoom); scroll(); });
+
+// ---- Opening ----
+const $ = q => screen.querySelector(q);
+
+// Closing clouds: centre x and y and width in %, mirrored or not, and where each comes from (in screens)
+const CLOSING = [[12, 12, 125, 0, -.95, -.1], [92, 8, 125, 1, .95, -.1], [2, 82, 135, 1, -.95, .15], [8, 48, 130, 1, -1.05, 0], [94, 50, 130, 0, 1.05, .05],
+  [50, 30, 120, 0, 1.15, -.15], [28, 90, 135, 1, -1.05, .25], [88, 90, 140, 0, .95, .2], [50, 66, 125, 1, -1.2, .3]];
+const CLOSING_WIDE = [[8, 6, 64, 0, -.8, -.1], [36, 2, 62, 1, -1, -.2], [66, 4, 62, 0, 1, -.2], [94, 8, 64, 1, .8, -.1], [22, 50, 60, 1, -1.05, 0], [52, 44, 64, 0, -1.2, .1], [80, 52, 60, 0, 1.05, 0],
+  [4, 96, 66, 0, -.8, .2], [34, 100, 62, 1, -1, .3], [64, 98, 64, 0, 1.1, .3], [94, 98, 66, 1, .8, .2], [50, 78, 58, 1, 1.3, .1]];
+let closing, puffs;
+const zoomer = document.querySelector(".zoom"), bar = document.querySelector(".bar");
+const part = (p, a, b) => { const k = Math.min(1, Math.max(0, (p - a) / (b - a))); return k * k * (3 - 2 * k); };
+
+// Clouds over his feet, back to front: centre x and width in %, how far the top is above (+) or below (-) his shoes in % of the width, mirrored or not
+const bank = [[6, 74, 20, 0], [96, 78, 22, 1], [50, 84, -2, 0], [22, 66, 5, 1], [79, 70, 6, 0], [-4, 78, 2, 1], [106, 74, 0, 0], [34, 58, 6, 1], [67, 62, 5, 0], [50, 74, -2, 1], [22, 80, -16, 0], [80, 84, -17, 1]];
+function dress() {
+  closing = wide.matches ? CLOSING_WIDE : CLOSING;
+  $(".cover").innerHTML = closing.map(([x, y, w]) => `<img class="puff" src="art/cloud.webp" alt="" style="left:${x - w / 2}%;top:${y}%;width:${w}%;margin-top:${-w * .6}%;">`).join("");
+  puffs = [...$(".cover").children];
+  const repeat = wide.matches ? Math.max(2, Math.round(screen.clientWidth / screen.clientHeight * 2)) : 1;
+  screen.style.setProperty("--repeat", repeat);
+  $(".bank").innerHTML = times(repeat, n => bank.map(([x, w, up, flip]) => `<img src="art/cloud.webp" alt="" style="left:calc(var(--u) * ${n * 100 + x - w / 2});width:calc(var(--u) * ${w});bottom:calc(var(--feet) + var(--u) * ${44 + up - w * 1.2});${flip ? "transform:scaleX(-1)" : ""}">`).join(""));
+}
+
+// The bow: a short video kept as see-through frames, so it works the same on every phone.
+// It plays when the clouds open and plays backwards when they close again.
+const clown = $(".clown"), brush = $(".clown canvas").getContext("2d");
+const FRAMES = 50, SPEED = 24, still = matchMedia("(prefers-reduced-motion: reduce)");
+let frames = null, shown = 0, bowed = false, last = 0;
+async function loadBow() {
+  const all = Array.from({ length: FRAMES }, (_, i) => Object.assign(new Image(), { src: `art/bow-${String(i).padStart(2, "0")}.webp` }));
+  // if a frame can't load, the standing clown simply stays
+  try { await Promise.all(all.map(f => f.decode())); } catch { return; }
+  frames = all;
+  draw();
+  bow(bowed);
+}
+function draw() {
+  const { width, height } = brush.canvas;
+  brush.clearRect(0, 0, width, height);
+  brush.drawImage(frames[Math.round(shown)], 0, 0, width, height);
+  clown.classList.add("moving");
+}
+function play(now) {
+  const end = bowed ? FRAMES - 1 : 0, step = Math.min(now - last, 100) / 1000 * SPEED;
+  last = now;
+  shown = still.matches ? end : bowed ? Math.min(end, shown + step) : Math.max(end, shown - step);
+  draw();
+  if (shown === end) last = 0; else requestAnimationFrame(play);
+}
+function bow(down) {
+  bowed = down;
+  if (!frames || last || shown === (down ? FRAMES - 1 : 0)) return;
+  last = performance.now();
+  requestAnimationFrame(play);
+}
+if (document.readyState === "complete") loadBow(); else addEventListener("load", loadBow);
+
+function scroll() {
+  const h = screen.clientHeight, w = screen.clientWidth;
+  const p = Math.min(1, Math.max(0, screen.scrollTop / (opening.offsetHeight - h)));
+  // clouds close, hold, then open again on the clown
+  const closed = part(p, .02, .34) * (1 - part(p, .44, .7));
+  puffs.forEach((c, i) => { c.style.transform = `translate(${closing[i][4] * w * (1 - closed)}px, ${closing[i][5] * h * (1 - closed)}px) scale(${closing[i][3] ? -1 : 1}, 1)`; });
+  $(".cover").style.setProperty("--fill", part(closed, .55, .9));
+  $(".phrase").style.visibility = p < .4 ? "visible" : "hidden";
+  $(".welcome").style.visibility = $(".bank").style.visibility = p < .4 ? "hidden" : "visible";
+  bow(p > .67);
+  const top = mapTop(), end = top + map.getBoundingClientRect().height;
+  // the bar comes in once the clown's shoes have left the top of the screen
+  const away = screen.scrollTop < opening.offsetHeight - h * .08;
+  bar.classList.toggle("away", away);
+  if (away) bar.querySelector("details").open = false;
+  zoomer.hidden = screen.scrollTop + h * .5 < top || screen.scrollTop + h * .75 > end;
+}
+screen.addEventListener("scroll", scroll, { passive: true });
+dress();
+plan();
+place(zoom);
+mark(zoom);
+scroll();
+if (big.matches) screen.focus({ preventScroll: true });   // so the arrow keys and the space bar scroll
+
+// The sky goes on behind the list
+const sky = () => fillSky($(".fluff"), screen.clientWidth);
+sky();
+document.fonts.ready.then(sky);
+addEventListener("resize", sky);
+
+// The small rides beside each category in the list
+for (const el of screen.querySelectorAll("[data-ride]")) el.innerHTML = ridePicture(el.dataset.ride);
+
+// ---- Category cards ----
+// Tapping a ride opens its card, filled from the category's part of the list below the map.
+// The card has its own step in the history, so the phone's back button closes it.
+const veil = document.querySelector(".veil"), card = veil.querySelector(".card"), posters = card.querySelector(".posters");
+const strip = card.querySelector(".strip"), face = card.querySelector(".face"), rideBox = card.querySelector(".ride");
+const behind = [screen, bar, zoomer], turns = [...card.querySelectorAll(".turn button")], steps = [...card.querySelectorAll(".step")];
+let opened = null, stepped = false;
+function fillCard(i) {
+  const [id, name, page] = areas[i], part = screen.querySelector(`.category h2 [data-ride="${id}"]`).closest(".category");
+  const projects = [...part.querySelectorAll(".projects li")].map(li => li.cloneNode(true));
+  card.style.setProperty("--land", part.style.getPropertyValue("--land"));
+  rideBox.innerHTML = ridePicture(id);
+  face.querySelector("h2").textContent = part.querySelector("h2").textContent;
+  face.querySelector("p").textContent = projects.length === 1 ? "1 project" : `${projects.length} projects`;
+  const open = card.querySelector(".button"), beside = way => (i + way + areas.length) % areas.length;
+  open.href = `${page}.html`;
+  open.setAttribute("aria-label", `Open ${name.join(" ")}`);
+  steps.forEach((b, k) => b.setAttribute("aria-label", `${k ? "Next" : "Previous"} category: ${areas[beside(k ? 1 : -1)][1].join(" ")}`));
+  for (const img of projects.flatMap(li => [...li.querySelectorAll("img")])) img.loading = "eager";
+  posters.replaceChildren(...projects);
+}
+// Every card is as tall as the tallest one, and gets smaller posters if that doesn't fit the screen
+function sizeCards() {
+  const set = (name, px) => card.style.setProperty(name, `${Math.ceil(px)}px`), names = face.querySelector("h2");
+  const pad = ["paddingTop", "paddingBottom"];
+  let trim = 0;
+  for (let pass = 0; pass < 4; pass++) {
+    set("--trim", trim); set("--name-height", 0); set("--posters-height", 0);
+    const sizes = areas.map((_, i) => { fillCard(i); return [names.offsetHeight, posters.offsetHeight]; });
+    set("--name-height", Math.max(...sizes.map(s => s[0])));
+    set("--posters-height", Math.max(...sizes.map(s => s[1])));
+    const over = card.scrollHeight - (veil.clientHeight - pad.reduce((sum, side) => sum + parseFloat(getComputedStyle(veil)[side]), 0) - parseFloat(getComputedStyle(card).marginTop));
+    if (over <= 0) break;
+    trim += over * .8 + 1;
+  }
+}
+function showCard(i, fresh = true) {
+  veil.hidden = false;
+  if (fresh) { settle(); sizeCards(); }
+  fillCard(i);
+  posters.scrollLeft = 0;
+  // the card grows out of the ride that was tapped
+  const from = islands[i].getBoundingClientRect(), to = card.getBoundingClientRect();
+  card.style.transformOrigin = `${from.left + from.width / 2 - to.left}px ${from.top + from.height / 2 - to.top}px`;
+  behind.forEach(el => { el.inert = true; });
+  // an arrow keeps the focus, so it can be pressed again
+  if (fresh) card.focus({ preventScroll: true });
+  opened = i;
+  turn();
+  // the cards on both sides have their pictures ready before an arrow is pressed
+  warm = [1, -1].flatMap(way => coversOf((i + way + areas.length) % areas.length)).map(src => { const img = new Image(); img.src = src; img.decode().catch(() => {}); return img; });
+}
+function hideCard() {
+  if (opened === null) return;
+  veil.hidden = true;
+  behind.forEach(el => { el.inert = false; });
+  // after the browser has finished its step back, which would drop the focus
+  const ride = islands[opened];
+  setTimeout(() => ride.focus({ preventScroll: true }));
+  opened = null;
+  stepped = false;
+}
+// An arrow changes the card to the next category, and the map behind travels to its ride.
+// The names and posters stand side by side on a strip, one card width apart, and the strip glides to the new one.
+// Pressing again on the way just moves the goal, so quick presses stay smooth.
+const coversOf = i => [...screen.querySelector(`.category h2 [data-ride="${areas[i][0]}"]`).closest(".category").querySelectorAll(".projects img")].map(img => img.src);
+let slot = 0, warm = [];
+function settle() {
+  card.querySelectorAll(".old").forEach(el => el.remove());
+  strip.classList.remove("glide");
+  strip.style.transform = face.style.transform = "";
+  slot = 0;
+}
+function stepCard(way) {
+  const i = (opened + way + areas.length) % areas.length, quiet = still.matches;
+  const ride = islands[i].getBoundingClientRect(), view = screen.getBoundingClientRect();
+  const goal = wide.matches && !zoom ? mapTop() - BAR   // the whole park is on screen
+    : Math.max(mapTop() - BAR, screen.scrollTop + ride.top + ride.height / 2 - view.top - view.height / 2);
+  screen.scrollTo({ top: goal, behavior: quiet ? "auto" : "smooth" });
+  if (!quiet) {
+    // a copy of this category stays in its place on the strip, and the card itself takes the next place
+    const old = face.cloneNode(true), at = posters.scrollLeft;
+    old.className = "face old";
+    old.dataset.slot = slot;
+    old.inert = true;
+    old.querySelector("[id]").removeAttribute("id");
+    strip.append(old);
+    old.querySelector(".posters").scrollLeft = at;
+    slot += way;
+    strip.querySelector(`.old[data-slot="${slot}"]`)?.remove();
+    face.style.transform = `translateX(${slot * 100}%)`;
+    void strip.offsetWidth;
+    strip.classList.add("glide");
+    strip.style.transform = `translateX(${slot * -100}%)`;
+  }
+  const leaving = rideBox.querySelector("img:not(.old)");
+  showCard(i, false);
+  if (!quiet) {
+    leaving.className = "old";
+    rideBox.append(leaving);
+    const ease = { duration: 420, easing: "cubic-bezier(.3, .7, .1, 1)" };
+    leaving.animate({ opacity: [1, 0], transform: ["none", `translateX(${way * -46}px) scale(.82)`] }, { ...ease, fill: "forwards" }).onfinish = () => leaving.remove();
+    rideBox.firstElementChild.animate({ opacity: [0, 1], transform: [`translateX(${way * 46}px) scale(.82)`, "none"] }, ease);
+  }
+  try { history.replaceState({ card: i }, ""); } catch {}
+}
+strip.addEventListener("transitionend", e => { if (e.target === strip) settle(); });
+addEventListener("resize", () => { if (opened !== null) { settle(); sizeCards(); fillCard(opened); turn(); } });
+steps.forEach((b, k) => b.addEventListener("click", () => stepCard(k ? 1 : -1)));
+const closeCard = () => stepped ? history.back() : hideCard();
+islands.forEach((ride, i) => ride.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  showCard(i);
+  try { history.pushState({ card: i }, ""); stepped = true; } catch {}
+}));
+addEventListener("popstate", e => { const i = e.state?.card; if (i === undefined) hideCard(); else { showCard(i); stepped = true; } });
+veil.addEventListener("click", e => { if (e.target === veil || e.target.closest(".shut-card")) closeCard(); });
+document.addEventListener("keydown", e => {
+  if (opened === null) return;
+  if (e.key === "Escape") closeCard();
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); swipe(e.key === "ArrowRight" ? 1 : -1); }
+});
+const swipe = way => posters.scrollBy({ left: way * (posters.firstElementChild.offsetWidth + 14), behavior: still.matches ? "auto" : "smooth" });
+function turn() {
+  turns[0].disabled = posters.scrollLeft < 8;
+  turns[1].disabled = posters.scrollLeft > posters.scrollWidth - posters.clientWidth - 8;
+}
+turns.forEach((b, i) => b.addEventListener("click", () => swipe(i ? 1 : -1)));
+posters.addEventListener("scroll", turn, { passive: true });
+
+// Coming back from a page returns to the same spot; links such as #list open there
+const spot = "park-scroll", kind = performance.getEntriesByType("navigation")[0]?.type;
+addEventListener("pagehide", () => { try { sessionStorage.setItem(spot, screen.scrollTop); } catch {} });
+const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (kind === "back_forward") { try { screen.scrollTop = +sessionStorage.getItem(spot) || 0; } catch {} }
+else if (target) target.scrollIntoView();
+// and to the card it was opened from
+if (history.state?.card !== undefined) { showCard(history.state.card); stepped = true; }
+
+// The message opens in the visitor's email app, addressed to the email in the list of links
+document.getElementById("message-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = document.getElementById("message").value.trim(), note = document.getElementById("message-note");
+  if (!text) { note.textContent = "Write a message first."; return; }
+  const email = document.querySelector('.links a[href^="mailto:"]');
+  note.textContent = `Your email app should open with this message, ready to send. If it doesn't, write to ${email.textContent}.`;
+  location.href = `${email.href}?subject=${encodeURIComponent("Message from your portfolio")}&body=${encodeURIComponent(text)}`;
+});
+}
+</script>
+</body>
+</html>

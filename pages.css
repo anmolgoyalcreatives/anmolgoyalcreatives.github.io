@@ -1,0 +1,201 @@
+/* Project pages, category pages and About me: glass panels over the sky. Written for a phone first; wider screens are at the end. */
+html { background: #a9d5f5; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+.page { position: relative; isolation: isolate; min-height: 100vh; overflow-x: clip; padding: 0 12px max(16px, env(safe-area-inset-bottom)); }
+.page::before { content: ""; position: fixed; z-index: -2; inset: 0; background: linear-gradient(#7fb7ea, #b5dcf8 60%, #d9ecfb); }
+.glass { border-radius: 30px; padding: 1.4rem 16px; }
+.page [id] { scroll-margin-top: 76px; }
+h3 { font: 400 1.3rem/1.12 "Bagel Fat One", system-ui, sans-serif; margin: 0; text-wrap: balance; }
+ol { margin: 0; padding: 0; }
+figure, blockquote { margin: 0; }
+.kind, .note, figcaption { color: var(--soft); }
+
+.pager a:hover { text-decoration: underline; }
+
+/* Project page */
+.project { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.project > section { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.hero { padding-top: 12px; padding-inline: 12px; }
+.hero .cover-art { border-radius: 22px; box-shadow: 0 8px 20px #40307a33; }
+.hero > div { padding: 1.1rem 6px 0; display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); }
+.project h1 { font-size: clamp(2.1rem, 10.5vw, 3.6rem); overflow-wrap: break-word; }
+.project h2 { font-size: 1.75rem; }
+.tagline { font-size: 1.15rem; line-height: 1.45; }
+.facts { display: grid; gap: .7rem; padding-top: .9rem; border-top: 2px solid #40307a2e; }
+.facts dt { font-size: 1.05rem; }
+.kick { justify-self: start; padding: .25rem .85rem; border-radius: 30px; background: color-mix(in srgb, var(--land) 75%, #fff); font-size: .95rem; font-weight: 800; line-height: 1.35; }
+.kick + h2 { margin-top: -.35rem; }
+.project h3 { margin-top: .5rem; }
+.kick + h3 { margin-top: -.35rem; }
+.note { font-size: .98rem; line-height: 1.45; padding: .7rem .9rem; border-radius: 18px; background: #ffffff80; }
+blockquote { padding: 1rem 1.1rem; border-radius: 24px; background: color-mix(in srgb, var(--land) 45%, #fff); font: 400 1.3rem/1.3 "Bagel Fat One", system-ui, sans-serif; text-wrap: pretty; }
+section > ul:not([class]), section > ol:not([class]) { list-style: disc; padding-left: 1.3rem; }
+section > ol:not([class]) { list-style: decimal; }
+section > ul:not([class]) li + li, section > ol:not([class]) li + li { margin-top: .4rem; }
+
+.toc { border-radius: 22px; background: #ffffffb8; }
+.toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 1.1rem; font-weight: 800; cursor: pointer; list-style: none; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; width: .6rem; height: .6rem; border: solid var(--red); border-width: 0 3px 3px 0; border-radius: 2px; transform: translateY(-25%) rotate(45deg); }
+.toc[open] summary::after { transform: translateY(25%) rotate(225deg); }
+.toc ol { list-style: none; padding: 0 1.1rem .8rem; }
+.toc a { display: block; padding: .7rem 0; border-top: 1.5px solid #40307a24; line-height: 1.35; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tags li { padding: .3rem .85rem; border-radius: 30px; background: #ffffffd1; box-shadow: inset 0 -3px 6px #6a4bb01f; font-weight: 600; line-height: 1.4; }
+.tags a { display: block; margin: -.3rem -.85rem; padding: .7rem .85rem; }
+.hero .tags { align-items: center; }
+
+/* Pictures. On a phone a gallery is one column, two columns, or a strip to swipe (build.py picks) */
+.gallery { display: grid; gap: 14px 10px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.gallery.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; background: #ffffff80; box-shadow: 0 5px 14px #40307a33; overflow: hidden; cursor: zoom-in; }
+.zoom img { width: 100%; }
+/* --own is the width of a small original. Phones have finer screens, so there it is shown smaller still */
+figure > .zoom { max-width: calc(var(--own, 9999px) * .66); }
+@media (min-width: 700px) { figure > .zoom { max-width: calc(var(--own, 9999px) * .8); } }
+.zoom:focus-visible { outline-offset: 2px; }
+figcaption { padding: .5rem .2rem 0; line-height: 1.4; }
+figcaption strong, .gallery .kind { color: var(--ink); }
+@media (max-width: 699px) {
+  .strip, .ghosts { display: flex; align-items: flex-start; gap: 12px; margin-inline: -16px; padding: 2px 16px 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .strip::-webkit-scrollbar, .ghosts::-webkit-scrollbar { display: none; }
+  /* pictures in a strip share one height, so none leaves a hole beside it */
+  .strip > * { flex: 0 0 auto; width: calc(var(--shape) * 270px); min-width: 42%; max-width: 86%; scroll-snap-align: start; }
+  .strip.wide > * { width: calc(var(--shape) * 175px); }
+  .ghosts > li { flex: 0 0 86%; scroll-snap-align: start; }
+}
+
+/* Small puffy cards */
+.points > div, .steps li, .stats > div, .letters li, .ghosts > li, .colours li, table { border-radius: 22px; background: #ffffffcc; box-shadow: inset 0 3px 5px #fff, inset 0 -5px 10px #6a4bb01f, 0 4px 12px #40307a1f; }
+.points { display: grid; gap: 10px; }
+.points > div { padding: .9rem 1rem; }
+.points dt { font-size: 1.2rem; }
+.points dd { margin-top: .25rem; }
+.steps { display: grid; gap: 10px; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: .85rem 1rem .85rem 3.9rem; min-height: 3.9rem; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: .75rem; top: .75rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: color-mix(in srgb, var(--land) 80%, #fff); box-shadow: inset 0 3px 4px #ffffffb0, inset 0 -4px 6px #6a4bb033; font: 400 1.15rem/2.4rem "Bagel Fat One", system-ui, sans-serif; text-align: center; }
+.steps strong { display: block; font-weight: 800; line-height: 1.3; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stats > div { padding: .85rem .95rem; }
+.stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.stats dt { color: var(--red); font-size: 1.75rem; overflow-wrap: break-word; }
+.stats dd { margin-top: .25rem; line-height: 1.35; }
+.colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); gap: 10px; }
+.colours li { padding: 8px 8px .6rem; line-height: 1.3; }
+.colours span { display: block; height: 4rem; border-radius: 16px; box-shadow: inset 0 3px 5px #ffffff59, inset 0 0 0 1px #40307a26; margin-bottom: .45rem; }
+.colours strong { display: block; padding-inline: .2rem; font-size: .98rem; font-weight: 800; }
+.colours code { padding-inline: .2rem; font: inherit; font-size: .95rem; color: var(--soft); }
+
+table { width: 100%; border-spacing: 0; line-height: 1.4; overflow: hidden; }
+th, td { padding: .65rem .5rem .65rem 1rem; text-align: left; vertical-align: top; }
+td:last-child { padding-right: 1rem; }
+tr + tr > *, thead + tbody tr > * { border-top: 1.5px solid #40307a1f; }
+thead th { font-weight: 600; color: var(--soft); }
+tbody th { font-weight: 800; }
+@media (max-width: 699px) {
+  .tall table, .tall tbody { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); background: none; box-shadow: none; overflow: visible; }
+  .tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tall tr { display: grid; gap: .3rem; grid-template-columns: minmax(0, 1fr); padding: .85rem 1rem; border-radius: 22px; background: #ffffffcc; box-shadow: inset 0 3px 5px #fff, inset 0 -5px 10px #6a4bb01f, 0 4px 12px #40307a1f; }
+  .tall th, .tall td, .tall td:last-child { display: block; padding: 0; border: 0; }
+  .tall th { font: 400 1.15rem/1.2 "Bagel Fat One", system-ui, sans-serif; }
+  .tall td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--soft); font-weight: 600; }
+}
+
+/* The 36 characters */
+.letters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.letters li { padding: 8px 8px .8rem; line-height: 1.35; }
+.letters .zoom { border-radius: 16px; }
+.letters .zoom img { aspect-ratio: 4 / 3; object-fit: cover; }
+.letters .glyph { height: 64px; width: 100%; object-fit: contain; margin: 10px 0 8px; mix-blend-mode: multiply; }
+.letters strong { display: block; padding-inline: .25rem; font-weight: 800; line-height: 1.25; overflow-wrap: break-word; }
+.letters span { display: block; padding-inline: .25rem; margin-top: .15rem; }
+.letters span:last-child { color: var(--soft); }
+/* The 20 ghosts */
+.ghosts > li { padding: 10px 10px 1rem; }
+.ghosts h3 { margin: .8rem .3rem 0; font-size: 1.45rem; }
+.ghosts h3 span { color: var(--red); }
+.ghosts p { margin: .3rem .3rem 0; line-height: 1.4; }
+.ghosts .tags { margin: .6rem 0 .5rem; }
+.ghosts .tags li { padding: .15rem .7rem; background: #efe8fb; box-shadow: none; }
+.ghosts .fire li:first-child { background: #ffd0c2; } .ghosts .ice li:first-child { background: #c9ecff; } .ghosts .forest li:first-child { background: #cdefb8; } .ghosts .dark li:first-child { background: #d3c8ee; } .ghosts .psychic li:first-child { background: #ffc9e6; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair .zoom { border-radius: 14px; aspect-ratio: 5 / 7; background: #fff; }
+.pair img { width: 100%; height: 100%; object-fit: contain; }
+.item { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; margin-top: .8rem; padding: 8px; border-radius: 16px; background: #efe8fb; }
+.item .zoom { border-radius: 8px; }
+.item p { margin: 0; }
+.item strong { display: block; }
+
+/* Previous and next */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.pager a { padding: 10px 10px .9rem; font: 400 clamp(.9rem, 4.7vw, 1.15rem)/1.15 "Bagel Fat One", system-ui, sans-serif; text-decoration: none; overflow-wrap: break-word; }
+.pager img { border-radius: 20px; margin-bottom: .6rem; }
+.pager span { display: block; padding-inline: .3rem; }
+.pager small { display: block; margin-bottom: .15rem; font: 600 1rem/1.35 "Nunito", system-ui, sans-serif; color: var(--soft); }
+
+/* Category pages */
+.land { display: flex; align-items: center; gap: 14px; padding-block: 14px; background-color: color-mix(in srgb, var(--land) 45%, transparent); }
+.land .ride { flex: 0 0 38%; }
+.land h1 { font-size: clamp(1.25rem, 6.4vw, 3.6rem); }
+.plain h1 { font-size: clamp(1.9rem, 8.8vw, 3.6rem); }
+.land p { margin-top: .35rem; font-size: 1.1rem; }
+.page > main { margin-top: 16px; }
+.page > main.project { margin-top: 0; }
+.cards { display: grid; gap: 16px; }
+.cards .glass { padding: 10px 10px 1.2rem; }
+.cards a { display: block; text-decoration: none; }
+.cards img { border-radius: 22px; box-shadow: 0 8px 20px #40307a33; }
+.cards h2 { margin: 1rem .4rem 0; font-size: 1.6rem; }
+.cards p { margin: .4rem .4rem 0; }
+
+/* About me */
+.plain { padding-block: 1.75rem; }
+.prose { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.prose h2 { font-size: 1.75rem; margin-bottom: .75rem; }
+.prose p + p { margin-top: .8rem; }
+.words { display: grid; gap: 10px; }
+.words > div { padding: .85rem 1rem; border-radius: 22px; background: #ffffffcc; box-shadow: inset 0 3px 5px #fff, inset 0 -5px 10px #6a4bb01f, 0 4px 12px #40307a1f; }
+.words dt { font-size: 1.3rem; color: var(--red); }
+.words dd { margin-top: .2rem; }
+.last .button { width: 100%; text-align: center; }
+
+/* Wider screens */
+@media (min-width: 700px) {
+  .page { padding-inline: max(24px, (100vw - 1120px) / 2); }
+  .glass { padding: 2rem; border-radius: 38px; }
+  .project, .prose, .cards { gap: 24px; }
+  .project > section > :is(p, ul, ol):not([class]), .project > section > blockquote { max-width: 44rem; }
+  .project h2, .prose h2 { font-size: 2.2rem; }
+  .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.25rem; align-items: center; padding: 1.25rem; }
+  .hero > div { padding: .5rem 1rem .5rem 0; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .toc ol { columns: 2; }
+  .toc li { break-inside: avoid; }
+  .gallery, .gallery.two { gap: 18px; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
+  .cols-2 { --n: 2; } .cols-3 { --n: 3; } .cols-4 { --n: 4; } .cols-5 { --n: 5; }
+  .gallery.cols-1 { max-width: 52rem; }
+  .gallery.narrow { max-width: 30rem; }
+  .points, .steps { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 14px; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 14px; }
+  .stats > div:last-child:nth-child(odd) { grid-column: auto; }
+  .colours { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  .letters { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 14px; }
+  .ghosts { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 16px; }
+  .pager { gap: 24px; margin-top: 24px; }
+  .pager a { padding: 16px; font-size: 1.5rem; display: flex; align-items: center; gap: 18px; }
+  .pager img { width: 130px; margin: 0; }
+  .land .ride { flex-basis: 260px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+  .words { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 14px; }
+  .last .button { width: auto; }
+}
+
+/* Picture viewer */
+dialog.viewer { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #2b1f57f5; color: #fff; overflow: auto; }
+dialog.viewer img { width: auto; max-width: min(100%, var(--sharp, 100%)); max-height: calc(100vh - 9rem); margin: 4.25rem auto 0; }
+dialog.viewer.zooms img { cursor: zoom-in; }
+dialog.viewer.full img { width: var(--sharp); max-width: none; max-height: none; cursor: zoom-out; }
+dialog.viewer p { text-align: center; padding: .7rem 1.25rem; line-height: 1.4; }
+dialog.viewer button { position: fixed; top: 10px; right: 10px; min-height: 46px; padding: 0 1.2rem; border: 0; border-radius: 40px; background: #fff; color: var(--ink); font: 800 1.0625rem/1 "Nunito", system-ui, sans-serif; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

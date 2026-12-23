@@ -1,0 +1,217 @@
+/* One block for each project. Colours and type come from its LinkedIn post. */
+
+/* Ghas Mandi: black tee, slogan type, the red bars from the print */
+.ghas-mandi, .ghas-mandi .a { --bg: #121212; --ink: #f5f3ee; --soft: #a8a49d; --accent: #ff4a40; --mark: #f2261f; --on-mark: #fff; --line: #3a3a3a; }
+.ghas-mandi .b { --bg: #db1c15; --ink: #fff; --soft: #fff; --accent: #fff; --mark: #121212; --line: #ffffff70; }
+.ghas-mandi { --head: "Anton"; --body: "Barlow"; --label: "Barlow Condensed"; --lead: 1.12; --h1: clamp(3.2rem, 16vw, 7rem); --h2: clamp(2.5rem, 11.5vw, 5rem); --pill: 0px; --label-size: 1.05rem; }
+.ghas-mandi :is(h1, h2, h3, .stats dt) { text-transform: uppercase; }
+.ghas-mandi section > :first-child::before, .ghas-mandi h1::before { content: ""; display: block; width: 58px; height: 26px; margin-bottom: 1.1rem; background: repeating-linear-gradient(var(--mark) 0 5px, transparent 5px 10.5px); }
+.ghas-mandi .steps li:nth-child(even)::before { color: #3fbf55; }
+
+/* Meow Dash: a toy box. Round type, blue and pink, soft corners */
+.meow-dash, .meow-dash .a { --bg: #fff7f2; --ink: #1e1e2a; --soft: #625f77; --accent: #2c5bb8; --on-mark: #fff; --line: #f3cdd8; --card: #fff; }
+.meow-dash .b { --bg: #2c5bb8; --ink: #fff; --soft: #dfe8fb; --accent: #ffd6e2; --on-mark: #1e1e2a; --line: #ffffff40; --card: #ffffff1f; }
+.meow-dash .c { --bg: #ffdde6; --ink: #1e1e2a; --soft: #5c5468; --accent: #2c5bb8; --on-mark: #fff; --line: #f08fae80; --card: #fff; }
+.meow-dash { --head: "Fredoka"; --body: "Nunito"; --label: "Fredoka"; --weight: 700; --radius: 26px; --swatch: 26px; --label-track: 0; --label-case: none; --label-size: 1.1rem; }
+.meow-dash :is(.points > div, .steps li, .stats > div) { border: 0; border-radius: 24px; background: var(--card); padding: 1.1rem 1.2rem; margin-bottom: 12px; }
+.meow-dash .steps li { padding-left: 4.4rem; min-height: 4.6rem; }
+.meow-dash .steps li::before { content: counter(step); left: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: #1e1e2a; color: #fff; line-height: 2.5rem; text-align: center; transform: rotate(-6deg); }
+.meow-dash .stats { gap: 12px; } .meow-dash .stats > div { margin: 0; }
+.meow-dash h1 { color: #2c5bb8; }
+
+/* BREON: quiet luxury, near black, thin rules */
+.breon, .breon .a { --bg: #151515; --ink: #f7f5f1; --soft: #aaa69e; --accent: #a3bbbd; --line: #3a3a3a; }
+.breon .b { --bg: #ece8e1; --ink: #1b1b1b; --soft: #625e57; --accent: #48605f; --line: #c4beb4; }
+.breon { --head: "Cormorant Garamond"; --body: "Jost"; --label: "Jost"; --h1: clamp(3.4rem, 17vw, 7rem); --h2: clamp(2.4rem, 10vw, 4rem); --h3: 1.6rem; --label-track: .22em; --label-weight: 500; --pill: 0px; font-weight: 300; }
+.breon h1 { letter-spacing: .06em; } .breon blockquote { font-style: italic; font-size: 2rem; }
+
+/* Husna Bangles: catalogue cream and maroon, with the orange bunting from its pages */
+.husna-bangles, .husna-bangles .a { --bg: #f7f1e6; --ink: #5c1219; --soft: #7b5a4d; --accent: #a34c00; --mark: #ee8a1f; --on-mark: #3d0a10; --line: #e3cfb8; }
+.husna-bangles .b { --bg: #5c1219; --ink: #f7f1e6; --soft: #e6cdbd; --accent: #ffa94a; --line: #8d4147; }
+.husna-bangles { --head: "Cinzel"; --body: "DM Sans"; --label: "DM Sans"; --weight: 700; --lead: 1.15; --h2: clamp(1.75rem, 7.6vw, 3.2rem); --label-weight: 700; }
+.husna-bangles section { padding-top: 4.5rem; }
+.husna-bangles section::before { content: ""; position: absolute; inset: 0 0 auto; height: 20px; background: linear-gradient(135deg, #ee8a1f 50%, transparent 50.5%) 0 0 / 20px 20px, linear-gradient(-135deg, #ee8a1f 50%, transparent 50.5%) 0 0 / 20px 20px; }
+.husna-bangles .tagline { font: italic 500 1.6rem/1.3 "Cormorant Garamond"; }
+
+/* Patterno-Shoz: sportswear. Heavy slanted type and speed lines */
+.patterno-shoz, .patterno-shoz .a { --bg: #0e0e0e; --ink: #fff; --soft: #bdbdbd; --accent: #fff; --on-mark: #0e0e0e; --line: #3b3b3b; }
+.patterno-shoz .b { --bg: #f3eae1; --ink: #111; --soft: #55504a; --accent: #111; --on-mark: #fff; --line: #cfc3b6; }
+.patterno-shoz { --head: "Barlow Condensed"; --body: "Manrope"; --label: "Barlow Condensed"; --weight: 900; --lead: .95; --h1: clamp(3.4rem, 17.5vw, 8rem); --h2: clamp(2.8rem, 13vw, 5.6rem); --h3: 1.7rem; --radius: 22px; --pill: 7px; --label-size: 1.15rem; --label-weight: 800; --label-track: .02em; }
+.patterno-shoz :is(h1, h2, h3, .points dt, .stats dt, .kick, .steps li::before, .pager a) { font-style: italic; text-transform: uppercase; }
+.patterno-shoz h2::after, .patterno-shoz h1::after { content: ""; display: block; width: 92px; height: 18px; margin-top: 1rem; background: repeating-linear-gradient(112deg, currentColor 0 5px, transparent 5px 15px); }
+
+/* Anita Dongre: the lit window. Dark room, red wall, gold */
+.anita-dongre-window, .anita-dongre-window .a { --bg: #141112; --ink: #f3ece0; --soft: #b5ab98; --accent: #d9b36c; --line: #4a3c2c; }
+.anita-dongre-window .b { --bg: #7c1a22; --ink: #fbf3e6; --soft: #f0d8c8; --accent: #f1cf8c; --line: #ad5a55; }
+.anita-dongre-window { --head: "Cormorant Garamond"; --body: "Jost"; --label: "Jost"; --weight: 300; --h1: clamp(3rem, 14vw, 6rem); --h2: clamp(2.4rem, 10.4vw, 4.2rem); --h3: 1.6rem; --label-track: .18em; --label-weight: 500; --swatch: 80px 80px 0 0; --pill: 0px; }
+.anita-dongre-window .tagline { font: italic 400 1.6rem/1.3 "Cormorant Garamond"; color: var(--accent); }
+.anita-dongre-window .b { background: radial-gradient(90% 420px at 50% 0, #b5262c, #7c1a22); }
+
+/* Endangered Worlds: field guide at night. Wide black type, warning yellow */
+.endangered-worlds, .endangered-worlds .a { --bg: #0a0c0a; --ink: #f4f0e4; --soft: #a7ada3; --accent: #eaf53c; --line: #333a31; }
+.endangered-worlds .b { --bg: #eaf53c; --ink: #0a0c0a; --soft: #33380f; --accent: #0a0c0a; --on-mark: #eaf53c; --line: #0a0c0a50; }
+.endangered-worlds { --head: "Archivo"; --body: "Archivo"; --label: "Space Mono"; --weight: 900; --label-weight: 700; --radius: 20px; --h1: clamp(2.4rem, 11vw, 4.3rem); --h2: clamp(2rem, 9vw, 3.8rem); }
+.endangered-worlds :is(h1, h2, h3, .stats dt) { font-stretch: 125%; }
+.endangered-worlds .letters li { padding: 10px 10px 1rem; border-radius: 24px; background: #f4f0e414; border: 1px solid #f4f0e426; }
+.endangered-worlds .letters .glyph { filter: invert(1); mix-blend-mode: screen; }
+.endangered-worlds .letters span { font: 700 .95rem/1.4 "Space Mono"; color: var(--accent); margin-top: .3rem; } .endangered-worlds .letters span:last-child { color: var(--soft); font-weight: 400; }
+.endangered-worlds .gallery.two .zoom { background: #fff; }
+.endangered-worlds .letters strong { font-size: .97rem; }
+.endangered-worlds .stats dt { font-size: 1.75rem; }
+.endangered-worlds .hero > div::before { content: ""; width: 120px; height: 44px; background: repeating-linear-gradient(118deg, var(--accent) 0 6px, transparent 6px 24px); clip-path: polygon(8% 0, 100% 12%, 92% 100%, 0 86%); }
+
+/* SARAKSH: the app. Lexend, trust blue, white cards */
+.saraksh, .saraksh .a { --bg: #f3f7fc; --ink: #0b1533; --soft: #55617f; --accent: #0068d6; --mark: #0068d6; --on-mark: #fff; --line: #d3deec; --card: #fff; }
+.saraksh .b, .saraksh { --bg: #0a0f3c; --ink: #fff; --soft: #b9c4ea; --accent: #5cb8ff; --mark: #0077e0; --on-mark: #fff; --line: #2f3772; --card: #171e57; }
+.saraksh { --head: "Lexend"; --body: "Lexend"; --label: "Lexend"; --weight: 700; --lead: 1.14; --radius: 20px; --swatch: 20px; --h2: clamp(1.9rem, 8vw, 3.2rem); font-size: 1rem; }
+.saraksh section.b, .saraksh .hero { background: radial-gradient(120% 460px at 100% 100%, #0b2c9c, transparent), #0a0f3c; }
+.saraksh :is(.points > div, .steps li, .stats > div) { border: 0; border-radius: 20px; background: var(--card); padding: 1.1rem 1.2rem; margin-bottom: 12px; }
+.saraksh .steps li { padding-left: 4.4rem; } .saraksh .steps li::before { content: counter(step); left: 1.1rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--mark); color: #fff; font-size: 1rem; line-height: 2.2rem; text-align: center; }
+.saraksh .stats { gap: 12px; } .saraksh .stats > div { margin: 0; }
+.saraksh .tags li { background: var(--card); }
+
+/* Anmol Times: a printed front page. The magazine part turns into a dark café */
+.anmol-times, .anmol-times .a { --bg: #f1ece2; --ink: #151412; --soft: #5e574d; --accent: #b81824; --on-mark: #fff; --line: #15141259; }
+.anmol-times .b { --bg: #110d16; --ink: #f4efe8; --soft: #b6aebd; --accent: #ff6fab; --on-mark: #110d16; --line: #463c52; }
+.anmol-times { --head: "Playfair Display"; --body: "Libre Franklin"; --label: "Libre Franklin"; --weight: 900; --label-weight: 800; --pill: 0px; --h1: clamp(2.8rem, 13.4vw, 6rem); --h2: clamp(2.3rem, 10vw, 4.4rem); }
+.anmol-times .bar { --nav-border: double var(--ink); --nav-lines: 0 0 5px; }
+.anmol-times .a + .a, .anmol-times .hero + .a { border: 0; }
+.anmol-times .a::before { content: ""; border-top: 5px double var(--ink); margin-bottom: .4rem; }
+.anmol-times section:nth-of-type(1) > h2 + p::first-letter { float: left; font: 900 4.1rem/.78 "Playfair Display"; padding: .12em .1em 0 0; color: var(--accent); }
+@media (min-width: 700px) { .anmol-times section:nth-of-type(1) > p:not([class]) { max-width: 40rem; } }
+
+/* Jaisalmer: a photo essay in sandstone light. Camera settings in amber */
+.jaisalmer, .jaisalmer .a { --bg: #0f0d0b; --ink: #f2ebdd; --soft: #b3a896; --accent: #e2b46a; --line: #3a3228; }
+.jaisalmer .b { --bg: #e2b46a; --ink: #1d140a; --soft: #4a3416; --accent: #5a2f05; --on-mark: #f2ebdd; --line: #a97c37; }
+.jaisalmer { --head: "DM Serif Display"; --body: "Inter"; --label: "Space Mono"; --h1: clamp(3.6rem, 18vw, 8rem); --h2: clamp(2.5rem, 11vw, 4.6rem); --label-weight: 400; }
+.jaisalmer figcaption { font: 400 1rem/1.5 "Space Mono"; color: var(--accent); }
+.jaisalmer .tagline { font: italic 400 1.6rem/1.3 "DM Serif Display"; color: var(--accent); }
+
+/* Shadow Slave: black, with purple light from behind the mask */
+.shadow-slave-cover, .shadow-slave-cover .a { --bg: #07050a; --ink: #fff; --soft: #b4b0bb; --accent: #d0acfe; --mark: #864ecd; --on-mark: #fff; --line: #39343f; }
+.shadow-slave-cover .b { --bg: #1b0b33; --ink: #fff; --soft: #cfc3e0; --accent: #d0acfe; --mark: #864ecd; --on-mark: #fff; --line: #4e3873; }
+.shadow-slave-cover { --head: "Inter"; --body: "Inter"; --label: "Inter"; --weight: 600; --track: -.035em; --h2: clamp(2.2rem, 9.8vw, 4.2rem); --label-track: 0; --label-case: none; --label-size: 1.05rem; }
+.shadow-slave-cover .b { background: radial-gradient(110% 380px at 50% 0, #552a94, #1b0b33 75%); }
+.shadow-slave-cover h1 { text-shadow: 0 0 34px #864ecd; }
+
+/* MEENUR: deep green, gold line, book type */
+.meenur, .meenur .a { --bg: #122620; --ink: #f1f9f7; --soft: #a9bcb3; --accent: #d8af61; --line: #35524a; }
+.meenur .b { --bg: #f1f9f7; --ink: #122620; --soft: #51615a; --accent: #7a5f22; --mark: #122620; --on-mark: #f1f9f7; --line: #c5d3cd; }
+.meenur { --head: "EB Garamond"; --body: "Lato"; --label: "Lato"; --h1: clamp(3.4rem, 16vw, 7rem); --h2: clamp(2.4rem, 10.6vw, 4.6rem); --h3: 1.6rem; --lead: 1.04; --label-track: .18em; --label-weight: 700; --pill: 0px; --swatch: 50%; }
+.meenur h1 { letter-spacing: .08em; color: #d8af61; } .meenur .colours span { width: 5rem; }
+.meenur .hero .cover-art { border-bottom: 1px solid #d8af61; }
+
+/* ZELENY: black and emerald, gold outlines, wide type */
+.zeleny, .zeleny .a { --bg: #070d0c; --ink: #efdebf; --soft: #bdb096; --accent: #d6ad60; --on-mark: #070d0c; --line: #3a3a2c; }
+.zeleny .b { --bg: #122620; --ink: #f1f8f6; --soft: #bccac4; --accent: #d6ad60; --on-mark: #070d0c; --line: #3c564c; }
+.zeleny { --head: "Syne"; --body: "Libre Franklin"; --label: "Space Mono"; --weight: 700; --radius: 20px; --swatch: 84px 84px 0 0; --h1: clamp(3rem, 15vw, 6.5rem); --h2: clamp(1.9rem, 8.6vw, 3.5rem); --label-weight: 700; --lead: 1.1; }
+.zeleny :is(.points dt) { font: 500 1.65rem/1.2 "Cormorant Garamond"; color: var(--accent); }
+.zeleny .tags li { border-color: #d6ad60a0; }
+.zeleny blockquote, .zeleny .tagline { font: italic 500 1.75rem/1.3 "Cormorant Garamond"; }
+
+/* ETHOS: cream paper, leaf green, terracotta labels */
+.ethos, .ethos .a { --bg: #f0e9dd; --ink: #1f3328; --soft: #55624f; --accent: #873f1b; --mark: #2f4a3a; --on-mark: #f0e9dd; --line: #cfc4b1; }
+.ethos .b { --bg: #2f4a3a; --ink: #f0e9dd; --soft: #cdd6c2; --accent: #c6d3b3; --mark: #f0e9dd; --on-mark: #1f3328; --line: #58735f; }
+.ethos { --head: "Playfair Display"; --body: "Montserrat"; --label: "Montserrat"; --lead: 1.14; --radius: 18px; --swatch: 60px; --h2: clamp(2.1rem, 9vw, 3.7rem); --label-track: .06em; font-size: 1.03rem; }
+.ethos .colours span { height: 8rem; width: 4.6rem; } .ethos h1 { letter-spacing: .12em; }
+
+/* Bluey: gold line on a night sky */
+.bluey, .bluey .a, .bluey .b { --bg: #0a1430; --ink: #f4ebd6; --soft: #b3b8cb; --accent: #e6c27a; --line: #3b456b; }
+.bluey { --head: "Fraunces"; --body: "Inter"; --label: "Cinzel"; --weight: 300; --h2: clamp(2.4rem, 10.6vw, 4.4rem); --h3: 1.5rem; --track: -.02em; --label-size: 1rem; }
+.bluey section, .bluey .hero { background: radial-gradient(1.5px 1.5px at 22% 12%, #e6c27a, transparent), radial-gradient(1px 1px at 71% 28%, #fff, transparent), radial-gradient(2px 2px at 88% 66%, #e6c27a, transparent), radial-gradient(1px 1px at 9% 74%, #fff, transparent), radial-gradient(1.5px 1.5px at 47% 91%, #e6c27a, transparent), #0a1430; background-size: 260px 260px, 310px 310px, 370px 370px, 230px 230px, 420px 420px, auto; }
+.bluey .b { border-block: 1px solid #e6c27a; }
+.bluey .tagline { font: italic 400 1.45rem/1.35 "Fraunces"; color: var(--accent); }
+
+/* A Wizard's Guide: kraft paper and brown ink, with the diamond border of its pages */
+.wizards-guide, .wizards-guide .a { --bg: #feffee; --ink: #28130d; --soft: #6b5545; --accent: #8a4a1e; --on-mark: #fff0d6; --line: #d8c6a4; }
+.wizards-guide .b { --bg: #c99a63; --ink: #28130d; --soft: #41220f; --accent: #4d2208; --on-mark: #fff0d6; --line: #8a5a2c; }
+.wizards-guide { --head: "Fraunces"; --body: "Inter"; --label: "Inter"; --weight: 300; --h2: clamp(2.2rem, 9.6vw, 4rem); --track: -.015em; --label-track: .08em; }
+.wizards-guide .b { padding-block: 5rem; }
+.wizards-guide .b::before, .wizards-guide .b::after { content: ""; position: absolute; inset-inline: 0; height: 26px; background: linear-gradient(45deg, transparent 33%, #fff0d6 33% 67%, transparent 67%) 0 0 / 26px 26px, linear-gradient(-45deg, #7b2f12 30%, #3b1509 30% 70%, #7b2f12 70%) 0 0 / 26px 26px; }
+.wizards-guide .b::before { top: 0; } .wizards-guide .b::after { bottom: 0; }
+.wizards-guide .tagline { font: italic 400 1.45rem/1.35 "Fraunces"; }
+
+/* Ghoost Cards: dark table, bold type, the five card colours */
+.ghoost-cards, .ghoost-cards .a { --bg: #121114; --ink: #eceae6; --soft: #aaa7b0; --accent: #ff5a5f; --mark: #b3232b; --on-mark: #fff; --line: #37343d; }
+.ghoost-cards .b { --bg: #8f1a21; --ink: #fff; --soft: #f6d5d3; --accent: #ffd0cb; --mark: #121114; --on-mark: #fff; --line: #c25a5b; }
+.ghoost-cards { --head: "Libre Franklin"; --body: "Libre Franklin"; --label: "Space Mono"; --weight: 900; --track: -.02em; --label-weight: 700; --radius: 10px; --pill: 6px; }
+.ghoost-cards .b { background: repeating-conic-gradient(#8f1a21 0 25%, #86171e 0 50%) 0 0 / 56px 56px; }
+.ghoost-cards .ghosts > li { padding: 12px 12px 1.2rem; border-radius: 20px; background: #1f1d23; border-top: 6px solid var(--type); }
+.ghoost-cards .ghosts .kind { color: var(--ink); } .ghoost-cards .ghosts h3 span { color: var(--accent); }
+.ghoost-cards .ghosts .tags li { border-color: #4c4854; font: 700 .95rem/1.4 "Space Mono"; } .ghoost-cards .ghosts .tags li:first-child { background: var(--type); border-color: var(--type); color: #fff; }
+.ghoost-cards .ghosts > li, .ghoost-cards .tags { --type: #c8262e; }
+.ghoost-cards .ghosts > li:has(.ice), .ghoost-cards .ice { --type: #237a7e; } .ghoost-cards .ghosts > li:has(.forest), .ghoost-cards .forest { --type: #2f7d36; } .ghoost-cards .ghosts > li:has(.dark), .ghoost-cards .dark { --type: #4a4199; } .ghoost-cards .ghosts > li:has(.psychic), .ghoost-cards .psychic { --type: #a02c78; }
+
+/* Veil of Invasion: a dark screen, toxic green, ends in pink */
+.veil-of-invasion, .veil-of-invasion .a { --bg: #050505; --ink: #f2f2ee; --soft: #a5a5a0; --accent: #a6ff3d; --line: #2c3322; }
+.veil-of-invasion .b { --bg: #a6ff3d; --ink: #050505; --soft: #26330f; --accent: #050505; --on-mark: #a6ff3d; --line: #05050550; }
+.veil-of-invasion .c { --bg: #050505; --ink: #f2f2ee; --soft: #a5a5a0; --accent: #ff5fa3; --on-mark: #050505; --line: #45202f; }
+.veil-of-invasion { --head: "Syne"; --body: "Libre Franklin"; --label: "Space Mono"; --weight: 800; --lead: .98; --h1: clamp(2.2rem, 11vw, 4.5rem); --h2: clamp(2rem, 9.6vw, 4.4rem); --label-weight: 700; --pill: 0px; }
+.veil-of-invasion h1 { text-transform: uppercase; }
+
+/* Castan Epoxy: the brand manual. The two bars are resin and hardener, three to one */
+.castan-epoxy, .castan-epoxy .a { --bg: #f1f2ec; --ink: #161616; --soft: #565656; --accent: #376f1f; --mark: #66ab45; --on-mark: #161616; --line: #cfd1c6; }
+.castan-epoxy .b { --bg: #161616; --ink: #fff; --soft: #c8c8c8; --accent: #7cc45a; --mark: #66ab45; --on-mark: #161616; --line: #3d3d40; }
+.castan-epoxy .c { --bg: #66ab45; --ink: #0e1a08; --soft: #142409; --accent: #0e1a08; --mark: #161616; --on-mark: #fff; --line: #3f7c22; }
+.castan-epoxy { --head: "Barlow"; --body: "IBM Plex Serif"; --label: "Barlow"; --weight: 700; --track: -.01em; --pill: 2px; --radius: 2px; --h2: clamp(2.2rem, 9.6vw, 4rem); --label-weight: 700; --label-track: .04em; }
+.castan-epoxy section > h2::after { content: ""; display: block; height: 22px; margin-top: 1.1rem; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 132px 8px no-repeat, linear-gradient(var(--mark), var(--mark)) 0 14px / 44px 8px no-repeat; }
+
+/* The Souled Store: black hall, white stock, red only where the brand speaks */
+.souled-store, .souled-store .a { --bg: #0e0e0e; --ink: #fff; --soft: #b5b5b5; --accent: #ff5159; --mark: #d3222a; --on-mark: #fff; --line: #393939; }
+.souled-store .b { --bg: #f5f3ef; --ink: #0e0e0e; --soft: #5b5955; --accent: #c21a22; --mark: #d3222a; --on-mark: #fff; --line: #cfccc6; }
+.souled-store .c { --bg: #d3222a; --ink: #fff; --soft: #fff; --accent: #fff; --mark: #fff; --on-mark: #a3141b; --line: #ffffff80; }
+.souled-store { --head: "Inter"; --body: "Inter"; --label: "Inter"; --weight: 600; --track: -.035em; --h2: clamp(2.1rem, 9.2vw, 3.8rem); --label-track: 0; --label-case: none; --label-size: 1.05rem; --pill: 0px; }
+
+/* Roshni & Chandani: gold for the Sun, blue for the Moon */
+.roshni-chandani, .roshni-chandani .a { --bg: #0a0a0a; --ink: #fff; --soft: #b8b8b8; --accent: #e8c588; --line: #333; }
+.roshni-chandani .b { --bg: #fff; --ink: #0a0a0a; --soft: #5e5e5e; --accent: #7a5514; --mark: #0a0a0a; --on-mark: #fff; --line: #ddd; }
+.roshni-chandani .c { --bg: #6d2f06; --ink: #fff4e2; --soft: #f2d3ab; --accent: #ffc873; --line: #a8632a; }
+.roshni-chandani .d { --bg: #0b1a3c; --ink: #eef3ff; --soft: #b6c4e4; --accent: #aac6ff; --line: #30456f; }
+.roshni-chandani { --head: "Playfair Display"; --body: "Inter"; --label: "Inter"; --weight: 500; --lead: 1.08; --h2: clamp(2.5rem, 11vw, 4.8rem); --label-track: .04em; --label-case: none; }
+.roshni-chandani section.c { background: linear-gradient(#a35410, #5a2404); } .roshni-chandani section.d { background: linear-gradient(#1b3a78, #060d22); }
+
+/* Koftgari book: maroon cloth cover, cream pages, gold foil */
+.koftgari-book, .koftgari-book .b { --bg: #6b1a1c; --ink: #f6efe3; --soft: #eed4c4; --accent: #e9cf9f; --on-mark: #4e1012; --line: #9c5450; }
+.koftgari-book .a { --bg: #f6efe3; --ink: #2a1a14; --soft: #6a5548; --accent: #6b1a1c; --on-mark: #f6efe3; --line: #d9c9b2; }
+.koftgari-book { --head: "Playfair Display"; --body: "Montserrat"; --label: "Montserrat"; --weight: 700; --lead: 1.1; --h2: clamp(2.2rem, 9.6vw, 4rem); --label-track: .1em; font-size: 1.03rem; }
+.koftgari-book .stats dt { font-size: 2.1rem; }
+.koftgari-book .a .zoom { overflow: visible; box-shadow: 0 10px 26px #2a1a1440; }
+.koftgari-book .hero > div { outline: 1px solid #e9cf9f; outline-offset: -12px; padding-inline: max(32px, var(--pad)); padding-top: 2.6rem; }
+
+/* Koftgari film: gold inlay on dark steel */
+.koftgari-film, .koftgari-film .a { --bg: #0d0c0b; --ink: #f6f0e4; --soft: #b9b3a6; --accent: #d1ae69; --line: #37312a; }
+.koftgari-film .b { --bg: #241712; --ink: #f6f0e4; --soft: #cdbfae; --accent: #d1ae69; --line: #55402f; }
+.koftgari-film { --head: "Cormorant Garamond"; --body: "Libre Franklin"; --label: "Space Mono"; --weight: 500; --h1: clamp(3rem, 14vw, 6.4rem); --h2: clamp(2.6rem, 11.4vw, 4.8rem); --h3: 1.7rem; --lead: 1; --label-weight: 700; --label-track: .06em; --pill: 0px; }
+.koftgari-film .tagline, .koftgari-film blockquote { font: italic 500 1.75rem/1.25 "Cormorant Garamond"; color: var(--accent); }
+
+/* Trend research: a forecast report. White page, black ink, nothing else */
+.trend-research, .trend-research .a { --bg: #fff; --ink: #0a0a0a; --soft: #5f5f5f; --accent: #0a0a0a; --on-mark: #fff; --line: #dcdcdc; }
+.trend-research .b { --bg: #0a0a0a; --ink: #fff; --soft: #b5b5b5; --accent: #fff; --on-mark: #0a0a0a; --line: #3a3a3a; }
+.trend-research .c { --bg: #b4552f; --ink: #fff; --soft: #fff; --accent: #fff; --on-mark: #7c3215; --line: #ffffff80; }
+.trend-research, .signed-by-hand { --head: "Inter"; --body: "Inter"; --label: "Inter"; --weight: 600; --track: -.035em; --h2: clamp(2.1rem, 9vw, 3.8rem); --label-track: .06em; --label-size: .95rem; --pill: 0px; }
+.trend-research .kick { padding-top: .8rem; border-top: 3px solid var(--ink); } .trend-research .stats dt { font-weight: 300; font-size: 3.4rem; }
+
+/* Signed by Hand: the same report, held together with a running stitch */
+.signed-by-hand, .signed-by-hand .a { --bg: #fff; --ink: #0a0a0a; --soft: #5f5f5f; --accent: #8f4d22; --mark: #2e3a55; --on-mark: #fff; --line: #8a8f9c; }
+.signed-by-hand .b { --bg: #2e3a55; --ink: #fff; --soft: #d5dae6; --accent: #ede3be; --on-mark: #2e3a55; --line: #aab2c6; }
+.signed-by-hand .c { --bg: #ede3be; --ink: #2b211a; --soft: #5e4535; --accent: #7d431b; --mark: #2e3a55; --on-mark: #fff; --line: #a38c62; }
+.signed-by-hand :is(.points > div, .steps li, .facts, .toc, .tall tr) { border-top-style: dashed; } .signed-by-hand :is(.toc, th, td, .points > :last-child, .steps > :last-child) { border-bottom-style: dashed; } .signed-by-hand :is(h2, blockquote) { font-weight: 300; }
+.signed-by-hand .a + .a, .signed-by-hand .hero + .a { border-top: 0; } .signed-by-hand section::before { content: ""; position: absolute; inset: 10px 10px auto; border-top: 2px dashed var(--line); }
+
+/* Care Label: stitched label, black, white and grey */
+.care-label, .care-label .a { --bg: #fff; --ink: #0a0a0a; --soft: #5f5f5f; --accent: #0a0a0a; --on-mark: #fff; --line: #d6d6d6; }
+.care-label .b { --bg: #0a0a0a; --ink: #fff; --soft: #b5b5b5; --accent: #fff; --on-mark: #0a0a0a; --line: #3a3a3a; }
+.care-label .c { --bg: #eee; --ink: #0a0a0a; --soft: #555; --accent: #0a0a0a; --on-mark: #fff; --line: #c4c4c4; }
+.care-label { --head: "Archivo"; --body: "Archivo"; --label: "Archivo"; --weight: 600; --track: -.03em; --h1: clamp(3.4rem, 17vw, 7rem); --h2: clamp(2.1rem, 9.4vw, 4rem); --pill: 0px; --label-track: .06em; }
+.care-label .hero > div { margin: 20px var(--pad); padding: 1.5rem 1.2rem; border: 2px dashed var(--ink); }
+@media (min-width: 700px) { .care-label .hero > div { margin: 0; padding: 2rem; } .koftgari-book .hero > div { padding: 2.6rem 36px; } }
+
+/* Vibhram: black stage, neon, pixel type for the part that is true. Each feeling has its own light */
+.vibhram, .vibhram section { --bg: #000; --ink: #fff; --soft: #b5b5b5; --accent: #2ef2e0; --on-mark: #000; --line: #3a3a3a; }
+.vibhram #hopelessness { --accent: #ff7be6; } .vibhram #paranoia { --accent: #2ef2e0; } .vibhram #loneliness { --accent: #f4f7c8; }
+.vibhram .b { --accent: #ffb547; } .vibhram .c { --accent: #7cff4f; }
+.vibhram { --head: "Inter"; --body: "Inter"; --label: "Inter"; --weight: 600; --track: -.035em; --h1: clamp(3.4rem, 16vw, 7rem); --h2: clamp(2.2rem, 9.6vw, 4.2rem); --label-track: .04em; --label-size: 1rem; --pill: 12px; }
+.vibhram h1, .vibhram h2 em, .vibhram .stats dt, .vibhram .steps li::before { font-family: "Pixelify Sans"; font-style: normal; letter-spacing: 0; } .vibhram h2 em { color: var(--accent); }
+.vibhram section:is(#hopelessness, #paranoia, #loneliness) { background: radial-gradient(100% 420px at 50% 0, color-mix(in srgb, var(--accent) 24%, #000), #000); }
+/* a mid red, so its glass is a little thicker to keep the words clear over pale pictures */
+.koftgari-book .toc { --glass: 78%; }

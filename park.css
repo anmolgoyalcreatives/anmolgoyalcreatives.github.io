@@ -1,0 +1,122 @@
+/* The look of the park. The home page uses this file; every other page adds pages.css */
+:root { color-scheme: light; --ink: #40307a; --soft: #51457f; --red: #c02d7c; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.55 "Nunito", system-ui, sans-serif; }
+h1, h2, dt { font-family: "Bagel Fat One", system-ui, sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.button { display: inline-block; min-height: 48px; padding: .65rem 1.4rem; border: 0; border-radius: 40px; background: linear-gradient(#dc4f96, #b52873); box-shadow: inset 0 3px 4px #ffffff80, inset 0 -5px 8px #8d145880, 0 8px 16px #c02d7c4d; color: #fff; font: 800 1.0625rem/1.6 "Nunito", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover { background: linear-gradient(#c93f84, #9c1f62); }
+
+/* Home page, below the map */
+.after { position: relative; padding: 0 12px 12px; }
+/* Glass: see-through white with the sky blurred behind it, and a bright rim */
+.about, .top-projects, .all, .category, .contact { padding: 1.5rem 18px; }
+.glass, .about, .top-projects, .all, .category, .contact { border: 1.5px solid #ffffffb8; border-radius: 34px; background: linear-gradient(150deg, #ffffff94, #ffffff5c 45%, #ffffff7a); -webkit-backdrop-filter: blur(9px) saturate(1.35); backdrop-filter: blur(9px) saturate(1.35); box-shadow: inset 0 2px 3px #ffffffd9, inset 0 -8px 18px #ffffff57, 0 14px 34px #40307a2e; }
+@media (prefers-reduced-transparency: reduce) { .glass, .about, .top-projects, .all, .category, .contact { background: #f1eafb; } }
+.after h2 { font-size: 1.9rem; }
+.after .category h2 { font-size: clamp(1.2rem, 6.7vw, 1.55rem); }
+.about p { margin: .75rem 0 1.25rem; font-size: 1.15rem; }
+/* Top projects: each card stops near the top and the next one slides over it */
+.top-projects { margin-top: 5rem; }
+.stack { margin-top: 1.1rem; }
+.stack li { position: sticky; top: calc(74px + var(--n) * 11px); margin-bottom: 22px; border-radius: 28px; background: #fff; box-shadow: inset 0 4px 6px #ffffffb0, inset 0 -6px 12px #6a4bb01f, 0 -5px 18px #40307a2e; overflow: hidden; }
+.stack li:last-child { margin-bottom: 0; }
+.stack a { display: block; padding: 10px 10px 1.1rem; text-decoration: none; }
+/* LinkedIn covers: tall posters */
+.cover-art { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.stack img { border-radius: 20px; }
+.stack h3 { margin: .9rem .5rem 0; font: 400 1.3rem/1.08 "Bagel Fat One", system-ui, sans-serif; text-wrap: balance; }
+.stack p { margin: .3rem .5rem 0; line-height: 1.35; min-height: 2.7em; }
+.stack a:hover h3 { text-decoration: underline; }
+.all { margin-top: 5rem; width: max-content; padding: .8rem 1.4rem; }
+.all + .category { margin-top: 1.1rem; }
+.category { margin-top: 3.5rem; padding-block: 12px .4rem; padding-inline: 12px; }
+.category h2 a { display: flex; align-items: center; gap: .9rem; min-height: 92px; padding: .5rem 1rem .5rem .6rem; border-radius: 24px; background: color-mix(in srgb, var(--land) 70%, #ffffff80); box-shadow: inset 0 4px 6px #ffffffb0, inset 0 -6px 12px #6a4bb028; text-decoration: none; font-size: clamp(1.2rem, 6.4vw, 1.55rem); }
+.category .ride { flex: 0 0 92px; }
+.ride img { display: block; width: 100%; height: auto; }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; padding: 14px 2px 12px; }
+.projects a { display: block; text-decoration: none; color: var(--soft); line-height: 1.3; }
+.projects img { border-radius: 18px; box-shadow: 0 6px 16px #40307a40; margin-bottom: .6rem; }
+.projects strong { display: block; color: var(--ink); font-size: 1.05rem; line-height: 1.2; font-weight: 800; margin-bottom: .15rem; }
+/* a project left alone on the last row takes the whole width, with its words beside the cover */
+.projects li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.projects li:last-child:nth-child(odd) a { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
+.projects li:last-child:nth-child(odd) img { margin: 0; }
+a:hover strong, .cards a:hover h2, .category a:hover { text-decoration: underline; }
+.contact { margin-top: 5rem; }
+.contact label { display: block; font: 400 1.9rem/1.08 "Bagel Fat One", system-ui, sans-serif; margin-bottom: 1rem; }
+.contact textarea { display: block; width: 100%; padding: 1rem; border: 0; border-radius: 24px; background: #ffffffd9; box-shadow: inset 0 3px 8px #40307a2e; color: var(--ink); font: inherit; resize: vertical; }
+.contact textarea::placeholder { color: var(--soft); opacity: 1; }
+.contact .button { width: 100%; margin-top: .9rem; background: linear-gradient(#6b55b5, #40307a); box-shadow: inset 0 3px 4px #ffffff60, 0 8px 16px #40307a4d; }
+.contact .button:hover { background: linear-gradient(#5a45a2, #33265f); }
+#message-note { min-height: 1.6em; margin-top: .6rem; }
+.links { margin-top: 1.5rem; }
+.links div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 2px solid rgb(43 35 88 / .25); }
+.links dt { flex: none; font-size: 1.15rem; }
+.links dd { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.links a { display: inline-block; margin: -.7rem 0; padding: .7rem 0; color: inherit; font-weight: 800; }
+.after [id] { scroll-margin-top: 80px; }
+/* the clouds behind the glass, placed by fillSky() */
+.fluff { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.fluff img { position: absolute; max-width: none; height: auto; }
+
+/* Home page on tablets and computers */
+@media (min-width: 700px) {
+  .after { padding: 0 max(24px, (100% - 1180px) / 2) 40px; }
+  .about, .top-projects, .contact { padding: 2.4rem 2.6rem; }
+  .after h2 { font-size: 2.6rem; }
+  .about { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .9rem 2.5rem; }
+  .about h2 { grid-column: 1 / -1; }
+  .about p { margin: 0; max-width: 40rem; font-size: 1.35rem; }
+  .stack { margin-top: 1.6rem; }
+  .stack li { top: calc(80px + var(--n) * 12px); }
+  .stack a { display: grid; grid-template-columns: min(38%, 44vh) 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 3rem; padding: 14px; }
+  .stack img { grid-row: 1 / -1; }
+  .stack h3 { grid-row: 2; margin: 0 2rem 0 0; font-size: clamp(2rem, 3.6vw, 3.2rem); }
+  .stack p { grid-row: 3; margin: .8rem 2rem 0 0; min-height: 0; font-size: 1.25rem; }
+  .all { padding: .9rem 1.8rem; }
+  .category { margin-top: 2.5rem; padding: 16px; }
+  .category h2 a { min-height: 120px; padding-inline: 1.2rem; font-size: 2rem; }
+  .category .ride { flex-basis: 120px; }
+  .projects { grid-template-columns: repeat(3, 1fr); gap: 26px 20px; padding: 20px 4px 14px; }
+  .projects li:last-child:nth-child(odd) { grid-column: auto; }
+  .projects li:last-child:nth-child(odd) a { display: block; }
+  .projects li:last-child:nth-child(odd) img { margin-bottom: .6rem; }
+  .contact { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: start; }
+  .contact label { font-size: 2.6rem; }
+  .links { margin-top: 3.9rem; }
+}
+/* a computer: the ride and its name stand to the left of the covers */
+@media (min-width: 1000px) {
+  .category { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: start; }
+  .category h2 { position: sticky; top: 84px; }
+  .category h2 a { flex-direction: column; justify-content: center; gap: .8rem; min-height: 290px; padding: 1.2rem; font-size: 1.6rem; text-align: center; }
+  .category .ride { flex: none; width: 170px; }
+  .projects { grid-template-columns: repeat(4, 1fr); padding: 4px 4px 10px; }
+}
+@media (min-width: 1700px) {
+  .after { padding-inline: calc((100% - 1400px) / 2); }
+  .category { grid-template-columns: 290px 1fr; }
+}
+
+/* With a mouse, a project cover or category pops up with a white outline, like the rides on the map.
+   A cover grows from its bottom edge, so it never covers its own title. */
+.projects img, .posters img, .category h2 a, .cards li { outline: 4px solid transparent; }
+.projects img, .posters img { transform-origin: 50% 100%; }
+.category .ride img { transform-origin: 50% 90%; }
+@media (hover: hover) and (pointer: fine) {
+  .projects img, .posters img, .category h2 a, .category .ride img, .cards li { transition: transform .22s ease-out, outline-color .16s, box-shadow .22s; }
+  .projects strong, .posters strong, .cards h2 { transition: color .16s; }
+  .projects a:hover img, .posters a:hover img { transform: scale(1.05); outline-color: #fff; box-shadow: 0 14px 28px #40307a66; }
+  .category h2 a:hover { transform: scale(1.03); outline-color: #fff; }
+  .category h2 a:hover .ride img { transform: scale(1.1); }
+  .cards li:hover { transform: scale(1.025); outline-color: #fff; }
+  :is(.projects, .posters) a:hover img, .category h2 a:hover, .category h2 a:hover .ride img, .cards li:hover { transition: transform .42s cubic-bezier(.3, 1.9, .5, 1), outline-color .16s, box-shadow .22s; }
+  :is(.projects, .posters) a:hover strong, .cards a:hover h2 { color: #b52873; text-decoration: none; }
+  .category a:hover { text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.projects, .posters) a:hover img, .category h2 a:hover, .category h2 a:hover .ride img, .cards li:hover { transform: none; } }
